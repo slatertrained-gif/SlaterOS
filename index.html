@@ -2,1461 +2,588 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="SlaterOS">
-<title>SlaterOS</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=Barlow+Condensed:wght@400;500;600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tradie Macro Calculator — Slatertrained</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
-html{height:100%;background:#020409;}
-body{height:100%;font-family:'DM Sans',sans-serif;color:#EEF2FF;background:#06080F;overflow:hidden;-webkit-font-smoothing:antialiased;}
+*{box-sizing:border-box;margin:0;padding:0;}
 :root{
-  --bg:#06080F;--blue:#4F8EFF;--bdim:rgba(79,142,255,0.1);--bb:rgba(79,142,255,0.25);
-  --s1:rgba(255,255,255,0.04);--s2:rgba(255,255,255,0.08);--s3:rgba(255,255,255,0.13);
-  --text:#EEF2FF;--muted:rgba(238,242,255,0.42);--muted2:rgba(238,242,255,0.18);
-  --gold:#FFB830;--green:#4FD17A;--red:#FF5A5A;--ice:#82C8FF;--btc:#F7931A;--border:rgba(255,255,255,0.06);
-  --safe-top:env(safe-area-inset-top, 44px);--safe-bottom:env(safe-area-inset-bottom, 34px);
+  --bg:#F2EFE8;--surface:#FFFFFF;--surface2:#EAE7DF;
+  --border:#E0DCD4;--border2:#CCC8BF;
+  --accent:#C87941;--accent2:#A85F2A;
+  --text:#1A1A1A;--muted:#999;--muted2:#777;--white:#1A1A1A;
+  --blue3:#C87941;
 }
-.shell{display:flex;flex-direction:column;height:100vh;height:100dvh;max-width:430px;margin:0 auto;background:var(--bg);position:relative;}
-.status-bar{height:var(--safe-top);background:rgba(79,142,255,0.06);flex-shrink:0;}
-.hd{background:rgba(79,142,255,0.06);border-bottom:.5px solid var(--bb);padding:12px 20px 11px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0;}
-.logo{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--blue);letter-spacing:.12em;text-transform:uppercase;}
-.streak{font-family:'Barlow Condensed',sans-serif;font-size:14px;color:var(--gold);display:flex;align-items:center;gap:4px;font-weight:500;letter-spacing:.04em;}
-.hdate{font-size:11px;color:var(--muted);font-family:'Barlow Condensed',sans-serif;letter-spacing:.04em;}
-.scroll-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:none;}
-.bd{padding:16px 16px 20px;}
-.nav{display:flex;border-top:.5px solid rgba(79,142,255,0.12);background:rgba(6,8,15,0.96);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);padding-bottom:var(--safe-bottom);flex-shrink:0;}
-.nav-btn{flex:1;padding:10px 1px 8px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;border:none;background:none;color:var(--muted);transition:color .15s;}
-.nav-btn i{font-size:20px;line-height:1;}
-.nav-btn span{font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:.03em;text-transform:uppercase;}
-.nav-btn.on{color:var(--blue);}
-.tc{display:none}.tc.on{display:block}
-.lbl{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;}
-.pill{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:20px;font-size:12px;font-weight:500;font-family:'Barlow Condensed',sans-serif;letter-spacing:.04em;margin-bottom:10px;margin-right:5px;}
-.pill-day{background:rgba(79,142,255,0.12);color:var(--blue);}
-.pill-ice{background:rgba(130,200,255,0.12);color:var(--ice);}
-.pill-rest{background:rgba(79,209,122,0.08);color:var(--green);}
-.pill-split{background:rgba(255,90,90,0.1);color:var(--red);}
-.notice{background:rgba(255,184,48,0.06);border:.5px solid rgba(255,184,48,0.18);border-radius:10px;padding:10px 13px;font-size:12px;color:rgba(255,184,48,0.8);margin-bottom:14px;display:flex;align-items:center;gap:8px;}
-.pb-wrap{background:rgba(255,255,255,0.05);border-radius:4px;height:5px;overflow:hidden;margin-bottom:5px;}
-.pb{height:100%;background:var(--blue);border-radius:4px;transition:width .35s;}
-.pm{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:18px;}
-.tr{display:flex;align-items:center;gap:12px;padding:13px 14px;background:var(--s1);border:.5px solid var(--border);border-radius:12px;margin-bottom:7px;cursor:pointer;transition:background .1s;min-height:52px;}
-.tr:active{background:var(--s3);}
-.tr.done{opacity:.32;}
-.chk{width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(79,142,255,0.3);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .15s;}
-.tr.done .chk{background:var(--blue);border-color:var(--blue);}
-.dot{width:8px;height:8px;border-radius:50%;background:#fff;display:none;}
-.tr.done .dot{display:block;}
-.tt{flex:1;font-size:14px;color:var(--text);line-height:1.35;}
-.tr.done .tt{text-decoration:line-through;color:var(--muted);}
-.tg{font-family:'Barlow Condensed',sans-serif;font-size:10px;padding:3px 9px;border-radius:20px;font-weight:500;letter-spacing:.05em;flex-shrink:0;}
-.tg-biz{background:rgba(79,209,122,0.12);color:var(--green);}
-.tg-bd{background:rgba(255,90,90,0.12);color:var(--red);}
-.tg-ice{background:rgba(130,200,255,0.12);color:var(--ice);}
-.tg-rec{background:rgba(79,209,122,0.08);color:var(--green);}
-.tg-mnd{background:rgba(79,142,255,0.1);color:var(--blue);}
-.tg-pm{background:rgba(79,142,255,0.12);color:var(--blue);}
-.tg-bonus{background:rgba(255,184,48,0.12);color:var(--gold);}
-.tg-ngo{background:rgba(79,142,255,0.1);color:var(--blue);}
-.mantra{font-family:'Syne',sans-serif;font-size:13px;font-weight:600;color:var(--blue);background:rgba(79,142,255,0.06);border-left:2px solid var(--blue);border-radius:8px;padding:11px 13px;margin-bottom:14px;line-height:1.4;}
-.tr-del{margin-left:4px;background:rgba(255,90,90,0.1);border:.5px solid rgba(255,90,90,0.25);color:var(--red);font-size:13px;font-weight:700;cursor:pointer;padding:4px 9px;flex-shrink:0;border-radius:7px;line-height:1;font-family:"DM Sans",sans-serif;}
-.lockin{background:linear-gradient(160deg,rgba(79,142,255,0.14),rgba(79,142,255,0.03));border:.5px solid var(--bb);border-radius:14px;padding:16px;margin-bottom:16px;text-align:center;}
-.li-cap{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:10px;}
-.li-time{font-family:'Syne',sans-serif;font-size:52px;font-weight:700;color:var(--text);line-height:1;margin-bottom:14px;font-variant-numeric:tabular-nums;}
-.li-time.running{color:var(--blue);}
-.li-presets{display:flex;gap:6px;justify-content:center;margin-bottom:12px;}
-.li-chip{font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:500;padding:8px 0;width:56px;border-radius:9px;background:var(--s2);border:.5px solid var(--border);color:var(--muted);cursor:pointer;}
-.li-chip.on{background:var(--bdim);border-color:var(--bb);color:var(--blue);}
-.li-controls{display:flex;gap:8px;margin-bottom:10px;}
-.li-stat{font-size:10px;color:var(--muted);font-family:'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;}
-.div{height:.5px;background:rgba(255,255,255,0.05);margin:16px 0;}
-.gc{background:var(--s1);border:.5px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:9px;}
-.gt{font-family:'Syne',sans-serif;font-size:14px;font-weight:600;color:var(--text);margin-bottom:10px;display:flex;align-items:center;gap:7px;}
-.gb-w{background:rgba(255,255,255,0.05);border-radius:4px;height:5px;overflow:hidden;margin-bottom:6px;}
-.gb{height:100%;border-radius:4px;transition:width .35s;}
-.gb.bl{background:var(--blue);}.gb.go{background:var(--gold);}.gb.gn{background:var(--green);}
-.gm{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);}
-.irow{display:flex;gap:8px;margin-top:12px;align-items:center;}
-.inp{background:var(--s2);border:.5px solid rgba(255,255,255,0.1);color:var(--text);padding:9px 12px;border-radius:9px;font-family:'DM Sans',sans-serif;font-size:15px;width:110px;outline:none;-webkit-appearance:none;}
-.inp:focus{border-color:var(--bb);}
-textarea.inp{width:100%;resize:vertical;min-height:54px;line-height:1.4;}
-select.inp{-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23EEF2FF' stroke-opacity='0.45' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:34px;}
-.btn{padding:9px 18px;border-radius:9px;cursor:pointer;font-family:'Barlow Condensed',sans-serif;font-size:13px;letter-spacing:.06em;font-weight:500;border:.5px solid;transition:opacity .12s;}
-.btn:active{opacity:.7;}
-.btn-bl{background:var(--bdim);border-color:var(--bb);color:var(--blue);}
-.btn-go{background:rgba(255,184,48,0.08);border-color:rgba(255,184,48,0.25);color:var(--gold);}
-.btn-gn{background:rgba(79,209,122,0.08);border-color:rgba(79,209,122,0.25);color:var(--green);}
-.btn-bt{background:rgba(247,147,26,0.1);border-color:rgba(247,147,26,0.3);color:var(--btc);}
-.btn-mute{background:var(--s2);border-color:rgba(255,255,255,0.1);color:var(--muted);}
-.inv-total{background:rgba(79,142,255,0.07);border:.5px solid var(--bb);border-radius:12px;padding:14px 16px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;}
-.inv-total-label{font-size:12px;color:var(--muted);margin-bottom:3px;}
-.inv-total-val{font-family:'Syne',sans-serif;font-size:28px;font-weight:700;color:var(--blue);}
-.inv-grid{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:10px;}
-.inv-card{background:var(--s1);border:.5px solid var(--border);border-radius:12px;padding:13px 14px;}
-.inv-card.full{grid-column:1/-1;}
-.inv-icon{font-size:20px;margin-bottom:6px;}
-.inv-label{font-family:'Barlow Condensed',sans-serif;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px;}
-.inv-val{font-family:'Syne',sans-serif;font-size:20px;font-weight:600;color:var(--text);line-height:1.1;}
-.inv-note{font-size:11px;color:var(--muted);margin-top:4px;}
-.inv-inp-grid{display:grid;grid-template-columns:1fr;gap:8px;}
-.inv-inp-block{background:var(--s1);border:.5px solid var(--border);border-radius:10px;padding:12px 13px;}
-.inv-inp-block.full{grid-column:1/-1;}
-.inv-inp-block .lbl{margin-bottom:7px;}
-.inv-inp-block .irow{margin-top:0;}
-.inv-inp-block .inp{flex:1;width:auto;}
-.week-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
-.week-label{font-family:'Syne',sans-serif;font-size:15px;font-weight:600;color:var(--text);}
-.wn-btn{background:var(--s1);border:.5px solid rgba(255,255,255,0.08);color:var(--muted);padding:7px 13px;border-radius:9px;cursor:pointer;font-size:14px;}
-.wn-btn:active{background:var(--s3);}
-.day-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:6px;}
-.day-cell{background:var(--s1);border:.5px solid var(--border);border-radius:8px;padding:7px 2px;text-align:center;}
-.day-cell.on{background:var(--bdim);border-color:var(--bb);}
-.day-cell.on .dc-split{color:var(--blue);}
-.day-cell.won{border-color:rgba(79,209,122,0.4);}
-.dc-name{font-family:'Barlow Condensed',sans-serif;font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;}
-.dc-split{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:500;color:var(--text);margin-top:3px;}
-.dc-dot{width:4px;height:4px;border-radius:50%;background:var(--green);margin:3px auto 0;}
-.cal-dow{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:4px;}
-.cal-dow span{text-align:center;font-family:'Barlow Condensed',sans-serif;font-size:10px;color:var(--muted);text-transform:uppercase;}
-.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;}
-.cal-cell{aspect-ratio:1;background:var(--s1);border:.5px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;font-size:13px;color:var(--text);}
-.cal-cell.dim{color:var(--muted2);background:transparent;border-color:transparent;cursor:default;}
-.cal-cell.today{border-color:var(--blue);color:var(--blue);font-weight:600;}
-.cal-cell.sel{background:var(--bdim);border-color:var(--bb);}
-.cal-cell .ev-dot{width:4px;height:4px;border-radius:50%;background:var(--gold);position:absolute;bottom:5px;}
-.ev-row{display:flex;align-items:flex-start;gap:10px;padding:11px 13px;background:var(--s1);border:.5px solid var(--border);border-radius:10px;margin-bottom:7px;}
-.ev-time{font-family:'Syne',sans-serif;font-size:13px;font-weight:600;color:var(--blue);min-width:50px;}
-.ev-body{flex:1;min-width:0;}
-.ev-name{font-size:13px;color:var(--text);font-weight:500;}
-.ev-notes{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.35;}
-.ev-actions{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap;}
-.ev-gbtn{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:.05em;padding:6px 11px;border-radius:6px;background:var(--bdim);border:.5px solid var(--bb);color:var(--blue);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:4px;}
-.ev-del{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:.05em;padding:6px 11px;border-radius:6px;background:rgba(255,90,90,0.1);border:.5px solid rgba(255,90,90,0.3);color:var(--red);cursor:pointer;}
-.lvbadge{display:flex;align-items:center;gap:14px;padding:16px;background:rgba(79,142,255,0.08);border:.5px solid var(--bb);border-radius:12px;margin-bottom:20px;}
-.lvnum{font-family:'Syne',sans-serif;font-size:44px;font-weight:700;color:var(--blue);line-height:1;}
-.lvname{font-family:'Syne',sans-serif;font-size:17px;font-weight:600;color:var(--text);}
-.lvsub{font-size:12px;color:var(--muted);margin-top:3px;}
-.xr{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:.5px solid rgba(255,255,255,0.04);}
-.xl{font-size:14px;color:var(--text);}
-.xv{font-family:'Syne',sans-serif;font-size:15px;font-weight:600;color:var(--blue);}
-.rl-item{display:flex;align-items:center;gap:10px;padding:11px 13px;border-radius:10px;margin-bottom:5px;}
-/* content engine */
-.sc-card{background:var(--s1);border:.5px solid var(--border);border-radius:12px;padding:13px 15px;margin-bottom:8px;}
-.sc-hook{font-size:14px;color:var(--text);font-weight:500;line-height:1.35;margin-bottom:4px;}
-.sc-meta{font-size:11px;color:var(--muted);margin-bottom:10px;line-height:1.4;}
-.fmt-row{display:flex;gap:6px;flex-wrap:wrap;}
-.fmt-chip{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:.04em;padding:6px 11px;border-radius:20px;border:.5px solid var(--border);background:var(--s2);color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;gap:4px;}
-.fmt-chip.on{background:rgba(79,209,122,0.12);border-color:rgba(79,209,122,0.35);color:var(--green);}
-.sc-del{margin-left:auto;font-size:11px;color:var(--red);cursor:pointer;padding:6px 4px;background:none;border:none;font-family:'Barlow Condensed',sans-serif;letter-spacing:.04em;}
-/* leads */
-.lead-row{display:flex;align-items:center;gap:10px;padding:11px 13px;background:var(--s1);border:.5px solid var(--border);border-radius:10px;margin-bottom:7px;}
-.lead-body{flex:1;min-width:0;}
-.lead-name{font-size:14px;color:var(--text);font-weight:500;}
-.lead-src{font-size:11px;color:var(--muted);margin-top:1px;}
-.lead-stat{font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:.04em;padding:4px 9px;border-radius:20px;cursor:pointer;white-space:nowrap;}
-.ls-0{background:var(--s2);color:var(--muted);}
-.ls-1{background:rgba(79,142,255,0.12);color:var(--blue);}
-.ls-2{background:rgba(255,184,48,0.12);color:var(--gold);}
-.ls-3{background:rgba(79,209,122,0.14);color:var(--green);}
-.lead-del{font-size:14px;color:var(--muted2);cursor:pointer;background:none;border:none;padding:4px;}
-/* self-score */
-.ss-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
-.ss-label{font-size:13px;color:var(--text);}
-.ss-dots{display:flex;gap:7px;}
-.ss-dot{width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(79,142,255,0.3);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--muted);}
-.ss-dot.on{background:var(--blue);border-color:var(--blue);color:#06080F;font-weight:600;}
-/* weight */
-.spark{width:100%;height:46px;margin:8px 0 4px;}
-.metric-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;}
-.metric{background:var(--s2);border-radius:10px;padding:11px 13px;}
-.metric-l{font-size:11px;color:var(--muted);margin-bottom:3px;}
-.metric-v{font-family:'Syne',sans-serif;font-size:20px;font-weight:600;color:var(--text);}
-.footer{text-align:center;padding:20px 16px 8px;font-family:'Barlow Condensed',sans-serif;font-size:10px;color:var(--muted2);letter-spacing:.1em;text-transform:uppercase;}
-.toast{position:absolute;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(var(--safe-bottom) + 80px);background:rgba(79,209,122,0.95);color:#06080F;font-family:'Syne',sans-serif;font-weight:600;font-size:14px;padding:12px 22px;border-radius:30px;opacity:0;transition:all .35s;z-index:50;pointer-events:none;white-space:nowrap;max-width:90%;text-align:center;}
-.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
-.toast.broke{background:rgba(255,90,90,0.95);}
-.powerup{position:absolute;inset:0;z-index:100;background:radial-gradient(circle at 50% 34%,rgba(79,142,255,0.22),rgba(6,8,15,0.985) 70%);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;padding:30px;text-align:center;}
-.powerup.show{display:flex;animation:puFade .35s ease;}
-@keyframes puFade{from{opacity:0}to{opacity:1}}
-.pu-inner{animation:puRise .5s cubic-bezier(.2,.8,.2,1);}
-@keyframes puRise{from{transform:translateY(24px) scale(.96);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
-.pu-icon{font-size:66px;color:var(--gold);margin-bottom:14px;filter:drop-shadow(0 0 22px rgba(255,184,48,0.55));}
-.pu-title{font-family:'Syne',sans-serif;font-size:34px;font-weight:700;color:var(--text);letter-spacing:.02em;margin-bottom:10px;}
-.pu-streak{font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:500;color:var(--gold);letter-spacing:.08em;text-transform:uppercase;margin-bottom:20px;}
-.pu-xp{font-family:'Syne',sans-serif;font-size:21px;font-weight:600;color:var(--blue);margin-bottom:6px;}
-.pu-rank{font-size:13px;color:var(--muted);margin-bottom:28px;}
-.pu-btn{padding:13px 32px;font-size:15px;}
-.qrow{display:flex;gap:6px;margin-top:10px;}
-.qchip{flex:1;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:500;padding:8px 0;border-radius:8px;background:var(--s2);border:.5px solid var(--border);color:var(--blue);cursor:pointer;letter-spacing:.03em;}
-.qchip:active{opacity:.7;}
-.set-gear{background:none;border:none;color:var(--muted);font-size:18px;cursor:pointer;padding:0;line-height:1;}
-.settings{position:absolute;inset:0;z-index:90;background:rgba(6,8,15,0.97);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:none;overflow-y:auto;}
-.settings.show{display:block;}
-.set-panel{padding:calc(var(--safe-top) + 16px) 18px 40px;}
-.set-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;}
-.set-title{font-family:'Syne',sans-serif;font-size:22px;font-weight:700;color:var(--text);}
-.set-close{background:var(--s2);border:.5px solid var(--border);color:var(--text);width:36px;height:36px;border-radius:10px;cursor:pointer;font-size:18px;}
-.set-field{margin-bottom:13px;}
-.set-field label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px;}
-.set-field .inp{width:100%;}
-.met-row{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:.5px solid rgba(255,255,255,0.04);}
-.met-row:last-child{border-bottom:none;}
-.met-name{font-size:14px;color:var(--text);display:flex;align-items:center;gap:8px;}
-.met-ctrl{display:flex;align-items:center;gap:14px;}
-.met-btn{width:34px;height:34px;border-radius:9px;background:var(--s2);border:.5px solid var(--border);color:var(--blue);font-size:18px;cursor:pointer;}
-.met-val{font-family:'Syne',sans-serif;font-size:18px;font-weight:600;color:var(--text);min-width:22px;text-align:center;}
-.sc-hook{cursor:pointer;}
-.lead-body{cursor:pointer;}
+html{font-size:16px;}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-weight:400;min-height:100vh;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;}
+input,select{background:#FFFFFF !important;color:#1A1A1A !important;-webkit-text-fill-color:#1A1A1A !important;}
+h1,h2,h3,.screen-title,.hero h1,.cal-num,.m-num,.s-num,.gate-title,.res-name,.p-text,.food-name,.sleep-text,.adj{color:#1A1A1A !important;}
+
+/* HERO */
+.hero{padding:32px 20px 16px;text-align:center;}
+
+.hero-badge{display:inline-block;font-family:Georgia,serif;font-size:28px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#C87941;background:#1A1A1A;padding:10px 24px;border-radius:8px;margin-bottom:18px;}
+.hero h1{font-family:Georgia,serif;font-weight:800;font-size:28px;line-height:1.05;letter-spacing:-.01em;margin-bottom:10px;color:#1A1A1A !important;}
+.hero p{font-size:14px;color:#888;line-height:1.65;font-weight:400;max-width:300px;margin:0 auto;}
+
+/* STAGE BAR */
+.sbar{display:flex;align-items:center;justify-content:center;padding:20px 16px 8px;overflow-x:auto;-ms-overflow-style:none;scrollbar-width:none;}
+.sbar::-webkit-scrollbar{display:none;}
+.sdot-w{display:flex;flex-direction:column;align-items:center;gap:5px;flex:1;max-width:48px;min-width:28px;}
+.sdot{width:30px;height:30px;border-radius:50%;border:1.5px solid #DDD;background:#EAE7DF;display:flex;align-items:center;justify-content:center;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:700;color:#BBB;transition:all .25s;flex-shrink:0;}
+.sdot.done{background:#C87941;border-color:#C87941;color:#fff;box-shadow:0 0 12px rgba(200,121,65,0.4);}
+.sdot.active{background:#FBF8F4;border-color:#C87941;color:#D4956A;box-shadow:0 0 16px rgba(200,121,65,0.35);}
+.slbl{font-family:'DM Sans',sans-serif;font-size:7px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#444;text-align:center;transition:color .25s;white-space:nowrap;}
+.slbl.active{color:#D4956A;}
+.slbl.done{color:#8B5A2B;}
+.sline{flex:1;height:1px;background:#E0DCD4;margin-bottom:20px;transition:background .25s;flex-shrink:1;min-width:4px;}
+.sline.done{background:#8B5A2B;}
+
+/* CONTAINER */
+.container{max-width:440px;margin:0 auto;padding:24px 18px 100px;}
+.screen{display:none;}
+.screen.show{display:block;}
+
+/* STEP HEADER */
+.step-hd{margin-bottom:20px;}
+.screen-title{font-family:Georgia,serif;font-weight:800;font-size:24px;letter-spacing:-.01em;line-height:1.05;color:#1A1A1A !important;margin-bottom:6px;}
+.screen-sub{font-size:14px;color:#777;margin-bottom:0;line-height:1.6;font-weight:400;}
+
+/* FIELDS */
+.field{margin-bottom:14px;}
+.field label{display:block;font-family:'DM Sans',sans-serif;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#C87941;margin-bottom:7px;font-weight:700;}
+input[type=number],input[type=text],input[type=tel],select{
+  width:100%;background:#FFFFFF !important;border:1px solid #DDD;
+  border-radius:10px;padding:15px 16px;font-size:16px;
+  font-family:'DM Sans',sans-serif;font-weight:400;color:#1A1A1A !important;
+  outline:none;transition:all .2s;appearance:none;-webkit-appearance:none;
+}
+input:focus,select:focus{border-color:#C87941;background:#1E1010;box-shadow:0 0 0 3px rgba(200,121,65,0.06);}
+input::placeholder{color:#555;font-size:15px;}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23E1261C' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:40px;cursor:pointer;}
+select option{background:#FFFFFF;color:#1A1A1A;}
+.two-inp{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+
+/* OPTION BUTTONS */
+.opt-grid{display:grid;gap:8px;}
+.opt-grid.two{grid-template-columns:1fr 1fr;}
+.opt{background:#FFFFFF;border:1px solid #E0DCD4;border-radius:12px;padding:14px 16px;cursor:pointer;text-align:left;transition:all .15s;position:relative;-webkit-tap-highlight-color:transparent;}
+.opt:hover{border-color:#C87941;background:#FBF9F6;}
+.opt:active{transform:scale(.97);}
+.opt.sel{border-color:#C87941;background:#FBF8F4;box-shadow:0 0 0 1.5px #C87941;}
+.opt.sel::after{content:'✓';position:absolute;top:12px;right:14px;font-size:11px;color:#C87941;font-weight:800;}
+.opt-label{display:block;font-size:15px;color:#1A1A1A;font-family:'DM Sans',sans-serif;font-weight:600;line-height:1.2;padding-right:20px;}
+.opt-sub{display:block;font-size:12px;color:#C87941;margin-top:2px;line-height:1.4;font-weight:500;}
+.opt.sel .opt-label{color:#A85F2A;font-weight:700;}
+.opt.sel .opt-sub{color:#A85F2A;}
+
+/* NAV */
+.nav{display:flex;gap:10px;margin-top:24px;}
+.btn-back{padding:15px 18px;background:#F2EFE8;border:1px solid #E0DCD4;border-radius:12px;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:600;color:#BBB;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:all .15s;}
+.btn-back:active{opacity:.6;}
+.btn-next{flex:1;padding:16px;background:#1A1A1A;border:none;border-radius:12px;font-family:'DM Sans',sans-serif;font-size:16px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:all .15s;}
+.btn-next::after{content:'';}
+.btn-next:active{transform:scale(.97);opacity:.85;}
+
+.err{font-size:12px;color:#C87941;margin-top:8px;display:none;font-family:'DM Sans',sans-serif;}
+
+/* DIVIDER */
+.sect-divider{height:1px;background:linear-gradient(90deg,transparent,#E0DCD4,transparent);margin:20px 0;}
+
+/* GATE */
+.gate-box{background:#FFFFFF;border:1px solid #E0DCD4;border-radius:16px;padding:32px 20px;text-align:center;}
+
+.gate-icon{font-size:2rem;margin-bottom:14px;display:block;}
+.gate-title{font-family:Georgia,serif;font-weight:800;font-size:22px;color:#1A1A1A !important;margin-bottom:8px;}
+.gate-sub{font-size:14px;color:#888;margin-bottom:24px;line-height:1.6;}
+.gate-field{text-align:left;margin-bottom:12px;}
+.unlock-btn{width:100%;padding:16px;background:#1A1A1A;border:none;border-radius:12px;font-family:'DM Sans',sans-serif;font-size:16px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff;cursor:pointer;margin-top:10px;-webkit-tap-highlight-color:transparent;}
+.unlock-btn:active{transform:scale(.97);}
+.gate-note{font-size:11px;color:#555;margin-top:14px;line-height:1.6;}
+
+/* RESULTS */
+.result-top{background:#FFFFFF;border:1px solid #E0DCD4;border-radius:16px;padding:22px;margin-bottom:12px;position:relative;overflow:hidden;}
+.result-top::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#C87941,transparent);}
+
+.res-eyebrow{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#C87941;margin-bottom:4px;font-family:'DM Sans',sans-serif;font-weight:700;}
+.res-name{font-size:12px;color:#666;margin-bottom:14px;font-weight:400;}
+.cal-row{display:flex;align-items:baseline;gap:8px;margin-bottom:4px;}
+.cal-num{font-family:Georgia,serif;font-weight:800;font-size:64px;color:#1A1A1A !important;line-height:1;letter-spacing:-.03em;display:block;}
+.cal-unit{font-size:15px;color:#999;font-weight:400;}
+.macro-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px;}
+.m-tile{background:#FFFFFF;border:1px solid #E0DCD4;border-radius:10px;padding:16px 8px;text-align:center;}
+.m-num{font-family:Georgia,serif;font-weight:800;font-size:26px;color:#1A1A1A !important;line-height:1;}
+.m-g{font-size:10px;color:#BBB;display:block;margin-top:2px;}
+.m-name{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#C87941;display:block;margin-top:5px;font-family:'DM Sans',sans-serif;font-weight:700;}
+
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px;}
+.s-tile{background:#FFFFFF;border:1px solid #E0DCD4;border-radius:10px;padding:16px 8px;text-align:center;}
+.s-num{font-family:Georgia,serif;font-weight:800;font-size:22px;color:#1A1A1A !important;display:block;line-height:1;}
+.s-lbl{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#C87941;display:block;margin-top:5px;font-family:'DM Sans',sans-serif;font-weight:700;}
+
+.priority-card{background:#FFFFFF;border:1px solid #E0DCD4;border-left:3px solid #C87941;border-radius:0 12px 12px 0;padding:18px;margin-bottom:12px;}
+.p-label{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#C87941;margin-bottom:8px;font-family:'DM Sans',sans-serif;font-weight:700;}
+.p-text{font-size:14px;color:#333 !important;line-height:1.7;font-weight:400;}
+
+.rsec{background:#FFFFFF;border:1px solid #E0DCD4;border-radius:12px;padding:18px;margin-bottom:12px;}
+.rsec-title{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#C87941;margin-bottom:14px;font-family:'DM Sans',sans-serif;font-weight:700;}
+
+.food-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #EAE7DF;font-size:13px;}
+.food-row:last-child{border-bottom:none;}
+.food-name{color:#333;font-weight:400;}
+.food-p{font-size:13px;color:#C87941;font-weight:700;font-family:'DM Sans',sans-serif;}
+
+.adj{padding:10px 0;border-bottom:1px solid #EAE7DF;font-size:13px;line-height:1.6;color:#444;}
+.adj:last-child{border-bottom:none;}
+.adj strong{display:block;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#C87941;margin-bottom:3px;font-family:'DM Sans',sans-serif;font-weight:700;}
+
+.sleep-text{font-size:14px;color:#333;line-height:1.7;font-weight:400;}
+
+.cta-block{background:#FFFFFF;border:1px solid #E0DCD4;border-radius:16px;padding:28px 20px;text-align:center;margin-top:12px;}
+
+.cta-block p{font-size:14px;color:#555;line-height:1.65;margin-bottom:18px;font-weight:400;}
+.cta-block p strong{color:#1A1A1A;font-weight:700;display:block;font-size:17px;margin-bottom:5px;font-family:Georgia,serif;}
+.cta-btn{display:block;width:100%;background:#1A1A1A;color:#fff;text-decoration:none;padding:17px;border-radius:12px;font-family:'DM Sans',sans-serif;font-size:16px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;}
+.cta-btn:active{opacity:.85;}
+.recalc{width:100%;margin-top:10px;padding:14px;background:transparent;border:1px solid #2E2E2E;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:12px;color:#555;cursor:pointer;-webkit-tap-highlight-color:transparent;}
 </style>
 </head>
 <body>
-<div class="shell">
-  <div class="status-bar"></div>
-  <div class="hd">
-    <span class="logo">SlaterOS</span>
-    <div class="streak"><i class="ti ti-flame"></i><span id="sc">0</span>-day streak</div>
-    <div style="display:flex;align-items:center;gap:11px">
-      <span class="hdate" id="hdate"></span>
-      <button class="set-gear" onclick="openSettings()"><i class="ti ti-settings"></i></button>
-    </div>
-  </div>
 
-  <div class="scroll-body"><div class="bd">
+<div class="hero">
+  <div class="hero-badge">Slatertrained</div>
+  <h1>Tradie Macro Calculator</h1>
+  <p>8 questions. Your personalised calorie and macro targets — built around your trade, your body, and your goal.</p>
+</div>
 
-  <!-- TODAY -->
-  <div id="tab-today" class="tc on">
-    <div style="margin-bottom:10px">
-      <span class="pill pill-day"><i class="ti ti-bolt"></i><span id="day-mode-txt">Day 1 — Foundation</span></span>
-      <span class="pill pill-ice"><i class="ti ti-snowflake"></i><span id="ice-txt">Cold shower — 5am</span></span>
-      <span id="split-pill" class="pill pill-split"><i class="ti ti-barbell"></i><span id="split-txt">Push</span></span>
-      <span id="rest-pill" class="pill pill-rest" style="display:none"><i class="ti ti-leaf"></i>Rest day — discipline stays</span>
+<div class="sbar" id="sbar">
+  <div class="sdot-w"><div class="sdot active" id="sd1">1</div><div class="slbl active" id="sl1">Stats</div></div>
+  <div class="sline" id="ln1"></div>
+  <div class="sdot-w"><div class="sdot" id="sd2">2</div><div class="slbl" id="sl2">Trade</div></div>
+  <div class="sline" id="ln2"></div>
+  <div class="sdot-w"><div class="sdot" id="sd3">3</div><div class="slbl" id="sl3">On Site</div></div>
+  <div class="sline" id="ln3"></div>
+  <div class="sdot-w"><div class="sdot" id="sd4">4</div><div class="slbl" id="sl4">Training</div></div>
+  <div class="sline" id="ln4"></div>
+  <div class="sdot-w"><div class="sdot" id="sd5">5</div><div class="slbl" id="sl5">Goal</div></div>
+  <div class="sline" id="ln5"></div>
+  <div class="sdot-w"><div class="sdot" id="sd6">6</div><div class="slbl" id="sl6">Diet</div></div>
+  <div class="sline" id="ln6"></div>
+  <div class="sdot-w"><div class="sdot" id="sd7">7</div><div class="slbl" id="sl7">Sleep</div></div>
+  <div class="sline" id="ln7"></div>
+  <div class="sdot-w"><div class="sdot" id="sd8">8</div><div class="slbl" id="sl8">Struggle</div></div>
+</div>
+
+<div class="container">
+
+  <!-- S1 -->
+  <div class="screen show" id="s1">
+    <div class="step-hd"><div class="screen-title">Your stats</div><div class="screen-sub">Be accurate — your targets are built from this.</div></div>
+    <div class="field"><label>First name</label><input type="text" id="i-name" placeholder="e.g. Jake"></div>
+    <div class="two-inp">
+      <div class="field"><label>Age</label><input type="number" id="i-age" placeholder="e.g. 24" min="16" max="60"></div>
+      <div class="field"><label>Weight (kg)</label><input type="number" id="i-weight" placeholder="e.g. 85" min="40" max="300"></div>
     </div>
-    <div class="lockin">
-      <div class="li-cap"><i class="ti ti-lock"></i> Lock-in timer</div>
-      <div class="li-time" id="li-display">25:00</div>
-      <div class="li-presets" id="li-presets">
-        <button class="li-chip on" data-min="25">25</button>
-        <button class="li-chip" data-min="45">45</button>
-        <button class="li-chip" data-min="60">60</button>
-        <button class="li-chip" data-min="90">90</button>
+    <div class="field">
+      <label>Height</label>
+      <div class="two-inp">
+        <select id="i-ft"><option value="">Feet</option><option value="4">4 ft</option><option value="5">5 ft</option><option value="6">6 ft</option><option value="7">7 ft</option></select>
+        <select id="i-in"><option value="">Inches</option><option value="0">0 in</option><option value="1">1 in</option><option value="2">2 in</option><option value="3">3 in</option><option value="4">4 in</option><option value="5">5 in</option><option value="6">6 in</option><option value="7">7 in</option><option value="8">8 in</option><option value="9">9 in</option><option value="10">10 in</option><option value="11">11 in</option></select>
       </div>
-      <div style="display:flex;gap:8px;justify-content:center;margin-bottom:12px;align-items:center">
-        <input class="inp" id="li-custom" type="number" inputmode="numeric" min="1" max="480" placeholder="Custom min" style="width:120px;text-align:center">
-        <button class="btn btn-mute" onclick="setCustomFocus()">Set</button>
+    </div>
+    <div class="err" id="e1">Fill in all fields to continue.</div>
+    <div class="nav"><button class="btn-next" id="n1">Next →</button></div>
+  </div>
+
+  <!-- S2 -->
+  <div class="screen" id="s2">
+    <div class="step-hd"><div class="screen-title">Your trade</div><div class="screen-sub">Your job determines how many calories you burn on site.</div></div>
+    <div class="opt-grid two" id="g-job">
+      <button class="opt" data-key="job" data-val="plumber"><span class="opt-label">Plumber</span><span class="opt-sub">~450 kcal/hr</span></button>
+      <button class="opt" data-key="job" data-val="sparky"><span class="opt-label">Sparky</span><span class="opt-sub">~350 kcal/hr</span></button>
+      <button class="opt" data-key="job" data-val="builder"><span class="opt-label">Builder</span><span class="opt-sub">~480 kcal/hr</span></button>
+      <button class="opt" data-key="job" data-val="roofer"><span class="opt-label">Roofer</span><span class="opt-sub">~520 kcal/hr</span></button>
+      <button class="opt" data-key="job" data-val="labourer"><span class="opt-label">Labourer</span><span class="opt-sub">~580 kcal/hr</span></button>
+      <button class="opt" data-key="job" data-val="machinist"><span class="opt-label">Machinist</span><span class="opt-sub">~250 kcal/hr</span></button>
+      <button class="opt" data-key="job" data-val="plasterer"><span class="opt-label">Plasterer</span><span class="opt-sub">~460 kcal/hr</span></button>
+      <button class="opt" data-key="job" data-val="other"><span class="opt-label">Other trade</span><span class="opt-sub">We'll estimate</span></button>
+    </div>
+    <div class="err" id="e2">Select your trade to continue.</div>
+    <div class="nav"><button class="btn-back" id="b2">← Back</button><button class="btn-next" id="n2">Next →</button></div>
+  </div>
+
+  <!-- S3 -->
+  <div class="screen" id="s3">
+    <div class="step-hd"><div class="screen-title">Days on site</div><div class="screen-sub">How many days a week do you work your trade?</div></div>
+    <div class="opt-grid two" id="g-activity">
+      <button class="opt" data-key="activity" data-val="1.3"><span class="opt-label">3 days</span><span class="opt-sub">Part time on site</span></button>
+      <button class="opt" data-key="activity" data-val="1.4"><span class="opt-label">4 days</span><span class="opt-sub">Most of the week</span></button>
+      <button class="opt" data-key="activity" data-val="1.5"><span class="opt-label">5 days</span><span class="opt-sub">Standard full week</span></button>
+      <button class="opt" data-key="activity" data-val="1.6"><span class="opt-label">6 days</span><span class="opt-sub">Long weeks</span></button>
+      <button class="opt" data-key="activity" data-val="1.7"><span class="opt-label">7 days</span><span class="opt-sub">No days off</span></button>
+    </div>
+    <div class="err" id="e3">Select your work days to continue.</div>
+    <div class="nav"><button class="btn-back" id="b3">← Back</button><button class="btn-next" id="n3">Next →</button></div>
+  </div>
+
+  <!-- S4 -->
+  <div class="screen" id="s4">
+    <div class="step-hd"><div class="screen-title">Training days</div><div class="screen-sub">How many days do you train, or would like to train?</div></div>
+    <div class="opt-grid two" id="g-training">
+      <button class="opt" data-key="training" data-val="1"><span class="opt-label">1 day</span><span class="opt-sub">Barely any time</span></button>
+      <button class="opt" data-key="training" data-val="2"><span class="opt-label">2 days</span><span class="opt-sub">Getting started</span></button>
+      <button class="opt" data-key="training" data-val="3"><span class="opt-label">3 days</span><span class="opt-sub">Solid foundation</span></button>
+      <button class="opt" data-key="training" data-val="4"><span class="opt-label">4 days</span><span class="opt-sub">Committed</span></button>
+      <button class="opt" data-key="training" data-val="5"><span class="opt-label">5 days</span><span class="opt-sub">Full send</span></button>
+      <button class="opt" data-key="training" data-val="6"><span class="opt-label">6+ days</span><span class="opt-sub">All in</span></button>
+    </div>
+    <div class="err" id="e4">Select your training days to continue.</div>
+    <div class="nav"><button class="btn-back" id="b4">← Back</button><button class="btn-next" id="n4">Next →</button></div>
+  </div>
+
+  <!-- S5 -->
+  <div class="screen" id="s5">
+    <div class="step-hd"><div class="screen-title">The goal</div><div class="screen-sub">Be specific. Vague goals get vague results.</div></div>
+    <div class="opt-grid" id="g-goal">
+      <button class="opt" data-key="goal" data-val="cut"><span class="opt-label">Lose fat, keep muscle</span><span class="opt-sub">Drop the gut, hold on to size — abs, definition, look good on holiday</span></button>
+      <button class="opt" data-key="goal" data-val="recomp"><span class="opt-label">Body recomp</span><span class="opt-sub">Lose fat and build muscle at the same time</span></button>
+      <button class="opt" data-key="goal" data-val="bulk"><span class="opt-label">Build muscle</span><span class="opt-sub">Add size and strength — willing to eat more</span></button>
+      <button class="opt" data-key="goal" data-val="maintain"><span class="opt-label">Maintain and improve performance</span><span class="opt-sub">Happy with weight, want to get fitter and stronger</span></button>
+    </div>
+    <div class="err" id="e5">Select your goal to continue.</div>
+    <div class="nav"><button class="btn-back" id="b5">← Back</button><button class="btn-next" id="n5">Next →</button></div>
+  </div>
+
+  <!-- S6 -->
+  <div class="screen" id="s6">
+    <div class="step-hd"><div class="screen-title">Current diet</div><div class="screen-sub">No judgement — just need to know where you're starting from.</div></div>
+    <div class="opt-grid" id="g-diet">
+      <button class="opt" data-key="diet" data-val="poor"><span class="opt-label">Pretty bad</span><span class="opt-sub">Takeaways most days, Monsters and Lucozade, barely any protein</span></button>
+      <button class="opt" data-key="diet" data-val="average"><span class="opt-label">Hit and miss</span><span class="opt-sub">Some good days, some bad — weekends a write-off</span></button>
+      <button class="opt" data-key="diet" data-val="decent"><span class="opt-label">Fairly decent</span><span class="opt-sub">Cooking most meals, not perfect but trying</span></button>
+      <button class="opt" data-key="diet" data-val="good"><span class="opt-label">Pretty dialled in</span><span class="opt-sub">Already tracking or eating well — need more precision</span></button>
+    </div>
+    <div class="err" id="e6">Select your current diet to continue.</div>
+    <div class="nav"><button class="btn-back" id="b6">← Back</button><button class="btn-next" id="n6">Next →</button></div>
+  </div>
+
+  <!-- S7 -->
+  <div class="screen" id="s7">
+    <div class="step-hd"><div class="screen-title">Sleep</div><div class="screen-sub">Sleep affects your results more than most people realise.</div></div>
+    <div class="opt-grid" id="g-sleep">
+      <button class="opt" data-key="sleep" data-val="poor"><span class="opt-label">Under 6 hours</span><span class="opt-sub">Early starts, late nights — not enough</span></button>
+      <button class="opt" data-key="sleep" data-val="average"><span class="opt-label">6–7 hours</span><span class="opt-sub">Getting by, not thriving</span></button>
+      <button class="opt" data-key="sleep" data-val="good"><span class="opt-label">7–8 hours</span><span class="opt-sub">Solid — body can recover properly</span></button>
+      <button class="opt" data-key="sleep" data-val="great"><span class="opt-label">8+ hours</span><span class="opt-sub">Optimal — recovering well</span></button>
+    </div>
+    <div class="err" id="e7">Select your sleep to continue.</div>
+    <div class="nav"><button class="btn-back" id="b7">← Back</button><button class="btn-next" id="n7">Next →</button></div>
+  </div>
+
+  <!-- S8 -->
+  <div class="screen" id="s8">
+    <div class="step-hd"><div class="screen-title">Biggest struggle</div><div class="screen-sub">This shapes the advice at the end.</div></div>
+    <div class="opt-grid" id="g-struggle">
+      <button class="opt" data-key="struggle" data-val="protein"><span class="opt-label">Hitting my protein</span><span class="opt-sub">Never know what to eat to get enough in</span></button>
+      <button class="opt" data-key="struggle" data-val="consistency"><span class="opt-label">Staying consistent</span><span class="opt-sub">Start strong, fall off after a couple of weeks</span></button>
+      <button class="opt" data-key="struggle" data-val="structure"><span class="opt-label">No structure or plan</span><span class="opt-sub">Don't know what to do or when to do it</span></button>
+      <button class="opt" data-key="struggle" data-val="weekends"><span class="opt-label">Weekends wreck me</span><span class="opt-sub">Beers, takeaways, undoing the week's work</span></button>
+      <button class="opt" data-key="struggle" data-val="tracking"><span class="opt-label">Tracking food</span><span class="opt-sub">Don't know how to track or can't be bothered</span></button>
+      <button class="opt" data-key="struggle" data-val="time"><span class="opt-label">No time</span><span class="opt-sub">Long days on site — hard to fit everything in</span></button>
+    </div>
+    <div class="err" id="e8">Select your biggest struggle to continue.</div>
+    <div class="nav"><button class="btn-back" id="b8">← Back</button><button class="btn-next" id="n8">Get my results →</button></div>
+  </div>
+
+  <!-- GATE -->
+  <div class="screen" id="sgate">
+    <div class="gate-box">
+      <span class="gate-icon">🔒</span>
+      <div class="gate-title">One last step</div>
+      <div class="gate-sub">Your results are ready. Drop your details to unlock them — takes 20 seconds.</div>
+      <a href="https://tally.so/r/KYRBbz" target="_blank" class="unlock-btn" style="display:block;text-align:center;text-decoration:none;margin-top:8px;">Enter your details →</a>
+      <div class="gate-note" style="text-align:center;margin-top:12px;">No spam. Once submitted, come back here and tap below to see your results.</div>
+      <button class="unlock-btn" id="unlockBtn" style="margin-top:12px;background:rgba(200,121,65,0.15);box-shadow:none;border:1.5px solid rgba(200,121,65,0.4);">I've submitted — show my results →</button>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div class="screen" id="sresults">
+    <div class="result-top">
+      <div class="res-eyebrow">Your personalised targets</div>
+      <div class="res-name" id="r-name"></div>
+      <div class="cal-row"><div class="cal-num" id="r-cal">—</div><div class="cal-unit">kcal / day</div></div>
+      <div class="macro-strip">
+        <div class="m-tile"><div class="m-num" id="r-protein">—</div><span class="m-g">grams</span><span class="m-name">Protein</span></div>
+        <div class="m-tile"><div class="m-num" id="r-carbs">—</div><span class="m-g">grams</span><span class="m-name">Carbs</span></div>
+        <div class="m-tile"><div class="m-num" id="r-fat">—</div><span class="m-g">grams</span><span class="m-name">Fat</span></div>
       </div>
-      <div class="li-controls">
-        <button class="btn btn-bl" id="li-start" style="flex:1" onclick="startFocus()">Lock in</button>
-        <button class="btn btn-mute" id="li-stop" style="flex:1;display:none" onclick="cancelFocus()">Stop</button>
-      </div>
-      <div class="li-stat" id="li-stat">0 min locked in today</div>
     </div>
-    <div id="unlock-notice" class="notice"><i class="ti ti-lock"></i>Harder tasks unlock as your streak grows. Stack the days.</div>
-    <div class="lbl">Daily progress</div>
-    <div class="pb-wrap"><div class="pb" id="pb" style="width:0%"></div></div>
-    <div class="pm"><span id="tc-label">0 / 0 tasks</span><span id="xp-today">+0 XP</span></div>
-    <div class="lbl">Morning block — 5:00–6:20am</div>
-    <div id="am-tasks"></div>
-    <div class="div"></div>
-    <div class="lbl" id="pm-lbl">After work block</div>
-    <div id="pm-tasks"></div>
-    <div id="cd-block" style="display:none">
-      <div class="div"></div>
-      <div class="lbl">Your non-negotiables</div>
-      <div id="cd-tasks"></div>
+    <div class="stat-row">
+      <div class="s-tile"><span class="s-num" id="r-water">—</span><span class="s-lbl">Litres / day</span></div>
+      <div class="s-tile"><span class="s-num" id="r-tdays">—</span><span class="s-lbl">Training days</span></div>
+      <div class="s-tile"><span class="s-num" id="r-lbs">—</span><span class="s-lbl">lbs bodyweight</span></div>
     </div>
-    <div class="div"></div>
-    <div class="lbl">Bonus reps — extra work, extra XP</div>
-    <div id="bonus-tasks"></div>
-    <div class="gc" style="margin-top:8px">
-      <input class="inp" style="width:100%;margin-bottom:8px" type="text" id="ct-text" placeholder="Add a task you smashed today…">
-      <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-bottom:12px"><input type="checkbox" id="ct-daily" style="width:18px;height:18px"> Make it a daily non-negotiable (counts toward your day)</label>
-      <button class="btn btn-bl" style="width:100%" onclick="addCustomTask()">Add task</button>
+    <div class="priority-card">
+      <div class="p-label">Your #1 priority right now</div>
+      <div class="p-text" id="r-priority"></div>
     </div>
-
-    <div class="div"></div>
-    <div class="lbl">Client roster</div>
-    <div id="client-roster-list"></div>
-    <div class="gc" style="margin-top:8px">
-      <input class="inp" style="width:100%;margin-bottom:8px" type="text" id="cr-name" placeholder="Client name">
-      <select class="inp" style="width:100%;margin-bottom:8px" id="cr-tier">
-        <option value="Starter">Starter</option>
-        <option value="Tradie Transformation">Tradie Transformation</option>
-        <option value="Top Dog Physique">Top Dog Physique</option>
-      </select>
-      <input class="inp" style="width:100%;margin-bottom:8px" type="text" id="cr-focus" placeholder="Biggest thing they need to work on">
-      <input class="inp" style="width:100%;margin-bottom:10px" type="text" id="cr-checkin" placeholder="What to bring up in check-in">
-      <button class="btn btn-gn" style="width:100%" onclick="addClient()">Add client</button>
+    <div class="rsec">
+      <div class="rsec-title">How to hit your protein — tradie meals</div>
+      <div id="r-foods"></div>
     </div>
-    <div class="footer">SlaterTrained · Built different</div>
+    <div class="rsec">
+      <div class="rsec-title">Sleep & recovery</div>
+      <div class="sleep-text" id="r-sleep"></div>
+    </div>
+    <div class="rsec">
+      <div class="rsec-title">If progress stalls</div>
+      <div class="adj"><strong>No progress after 2 weeks</strong>Drop calories by 100–150. Keep protein the same — only adjust carbs and fat.</div>
+      <div class="adj"><strong>Losing more than 1kg per week</strong>Add 150–200 calories back from carbs. Losing too fast means losing muscle too.</div>
+      <div class="adj"><strong>Gaining too fast on bulk</strong>More than 0.5kg per week — pull back 200 calories. Slow and steady wins.</div>
+      <div class="adj"><strong>Plateau for 3+ weeks</strong>Take a diet break at maintenance for 1–2 weeks. Then go again.</div>
+    </div>
+    <div class="cta-block">
+      <p><strong>Want a full training plan built around your schedule?</strong>These are your starting numbers. Your coach adjusts them every 2–4 weeks based on your actual progress.</p>
+      <a class="cta-btn" href="https://ig.me/m/slatertrained" target="_blank">DM Slater on Instagram →</a>
+    </div>
+    <button class="recalc" id="resetBtn">↺ Start over</button>
   </div>
 
-  <!-- CONTENT -->
-  <div id="tab-content" class="tc">
-    <div class="lbl">New script — Isabella's template</div>
-    <div class="gc">
-      <input class="inp" style="width:100%;margin-bottom:8px" type="text" id="sc-hook" placeholder="Hook — open loop + specificity">
-      <input class="inp" style="width:100%;margin-bottom:8px" type="text" id="sc-prob" placeholder="Problem — their pain point">
-      <input class="inp" style="width:100%;margin-bottom:8px" type="text" id="sc-tease" placeholder="Tease — hint the system, don't give the how">
-      <input class="inp" style="width:100%;margin-bottom:10px" type="text" id="sc-cta" placeholder="CTA — e.g. Comment BUILD to...">
-      <button class="btn btn-bl" style="width:100%" id="script-add-btn" onclick="addScript()">Save script</button>
-    </div>
-    <div class="div"></div>
-    <div class="lbl">Script bank — tap a format once you've posted it</div>
-    <div id="scripts-list"></div>
-    <div class="footer">SlaterTrained · Built different</div>
-  </div>
-
-  <!-- LEADS -->
-  <div id="tab-leads" class="tc">
-    <div class="lbl">Lead pipeline — tap status to advance</div>
-    <div id="leads-list"></div>
-    <div class="gc" style="margin-top:10px">
-      <div class="lbl">Add a lead</div>
-      <input class="inp" style="width:100%;margin-bottom:8px" type="text" id="lead-name" placeholder="Name / handle">
-      <select class="inp" style="width:100%;margin-bottom:8px" id="lead-src" onchange="onSrcChange()">
-        <option value="Instagram">Instagram</option>
-        <option value="Gym">Gym</option>
-        <option value="Word of mouth">Word of mouth</option>
-        <option value="Other">Other…</option>
-      </select>
-      <input class="inp" style="width:100%;margin-bottom:8px;display:none" type="text" id="lead-src-other" placeholder="Type the source">
-      <button class="btn btn-gn" style="width:100%" id="lead-add-btn" onclick="addLead()">Add lead</button>
-    </div>
-    <div class="footer">SlaterTrained · Built different</div>
-  </div>
-
-  <!-- GOALS -->
-  <div id="tab-goals" class="tc">
-    <div class="lbl">Monthly targets</div>
-    <div class="gc" id="gc-cli">
-      <div class="gt" style="justify-content:space-between"><span><i class="ti ti-users" style="color:var(--green);font-size:16px;margin-right:7px"></i><span id="cli-title">Gain 4 new clients</span></span><button class="tr-del" onclick="hideFixedGoal('cli')">×</button></div>
-      <div class="gb-w"><div class="gb gn" id="cli-bar" style="width:0%"></div></div>
-      <div class="gm"><span id="cli-lbl">0 / 4 clients</span><span id="cli-pct">0%</span></div>
-      <div class="irow"><button class="btn btn-gn" onclick="adj('cli',1)">+ Client</button><button class="btn btn-mute" onclick="adj('cli',-1)">− Client</button></div>
-    </div>
-    <div class="gc" id="gc-rev">
-      <div class="gt" style="justify-content:space-between"><span><i class="ti ti-currency-pound" style="color:var(--blue);font-size:16px;margin-right:7px"></i>Monthly revenue</span><button class="tr-del" onclick="hideFixedGoal('rev')">×</button></div>
-      <div class="gb-w"><div class="gb bl" id="rev-bar" style="width:0%"></div></div>
-      <div class="gm"><span id="rev-lbl">£0 / £5,000</span><span id="rev-pct">0%</span></div>
-      <div class="qrow"><button class="qchip" onclick="addQuick('rev',50)">+50</button><button class="qchip" onclick="addQuick('rev',100)">+100</button><button class="qchip" onclick="addQuick('rev',250)">+250</button><button class="qchip" onclick="addQuick('rev',-50)" style="color:var(--red)">-50</button></div>
-      <div class="irow"><input class="inp" type="number" inputmode="decimal" id="rev-in" placeholder="Amount £"><button class="btn btn-bl" onclick="addNum('rev','rev-in')">+ Add</button><button class="btn btn-mute" onclick="subNum('rev','rev-in')">− Sub</button></div>
-    </div>
-    <div class="gc" id="gc-cash">
-      <div class="gt" style="justify-content:space-between"><span><i class="ti ti-cash" style="color:var(--green);font-size:16px;margin-right:7px"></i>Cash collected</span><button class="tr-del" onclick="hideFixedGoal('cash')">×</button></div>
-      <div class="gb-w"><div class="gb gn" id="cash-bar" style="width:80%"></div></div>
-      <div class="gm"><span id="cash-lbl">£8,000 / £10,000</span><span id="cash-pct">80%</span></div>
-      <div class="qrow"><button class="qchip" onclick="addQuick('cash',100)">+100</button><button class="qchip" onclick="addQuick('cash',250)">+250</button><button class="qchip" onclick="addQuick('cash',500)">+500</button><button class="qchip" onclick="addQuick('cash',-100)" style="color:var(--red)">-100</button></div>
-      <div class="irow"><input class="inp" type="number" inputmode="decimal" id="cash-in" placeholder="Amount £"><button class="btn btn-gn" onclick="addNum('cash','cash-in')">+ Add</button><button class="btn btn-mute" onclick="subNum('cash','cash-in')">− Sub</button></div>
-    </div>
-    <div class="gc" id="gc-audi">
-      <div class="gt" style="justify-content:space-between"><span><i class="ti ti-car" style="color:var(--gold);font-size:16px;margin-right:7px"></i><span id="audi-title">Audi TTS fund</span></span><button class="tr-del" onclick="hideFixedGoal('audi')">×</button></div>
-      <div class="gb-w"><div class="gb go" id="audi-bar" style="width:0%"></div></div>
-      <div class="gm"><span id="audi-lbl">£0 / £25,000</span><span id="audi-pct">0%</span></div>
-      <div class="qrow"><button class="qchip" onclick="addQuick('audi',100)">+100</button><button class="qchip" onclick="addQuick('audi',500)">+500</button><button class="qchip" onclick="addQuick('audi',1000)">+1000</button><button class="qchip" onclick="addQuick('audi',-100)" style="color:var(--red)">-100</button></div>
-      <div class="irow"><input class="inp" type="number" inputmode="decimal" id="audi-in" placeholder="Amount £"><button class="btn btn-go" onclick="addNum('audi','audi-in')">+ Add</button><button class="btn btn-mute" onclick="subNum('audi','audi-in')">− Sub</button></div>
-    </div>
-    <div class="div"></div>
-    <div class="lbl">Custom goals</div>
-    <div id="custom-goals-list"></div>
-    <div class="gc">
-      <div class="lbl">Create a new goal</div>
-      <input class="inp" style="width:100%;margin-bottom:8px" type="text" id="cg-name" placeholder="Goal name (e.g. Instagram followers)">
-      <div style="display:flex;gap:8px;margin-bottom:10px">
-        <input class="inp" style="flex:1" type="number" inputmode="decimal" id="cg-target" placeholder="Target number">
-        <input class="inp" style="width:90px" type="text" id="cg-unit" placeholder="Unit (£, kg…)">
-      </div>
-      <button class="btn btn-bl" style="width:100%" onclick="addCustomGoal()">Create goal</button>
-    </div>
-
-    <div class="div"></div>
-    <div class="lbl">Body — weight trend</div>
-    <div class="gc">
-      <div class="metric-grid" style="margin-bottom:12px">
-        <div class="metric"><div class="metric-l">Latest</div><div class="metric-v" id="w-latest">—</div></div>
-        <div class="metric"><div class="metric-l">Change</div><div class="metric-v" id="w-change">—</div></div>
-        <div class="metric"><div class="metric-l">Lowest</div><div class="metric-v" id="w-low">—</div></div>
-        <div class="metric"><div class="metric-l">Highest</div><div class="metric-v" id="w-high">—</div></div>
-      </div>
-      <canvas id="w-chart" style="width:100%;height:160px;display:block;margin-bottom:12px"></canvas>
-      <div style="font-size:11px;color:var(--muted);text-align:center;margin-bottom:12px" id="w-entries">No entries yet</div>
-      <div class="irow"><input class="inp" type="number" inputmode="decimal" id="w-in" placeholder="kg"><button class="btn btn-bl" onclick="addWeight()">Log weight</button><button class="btn btn-mute" onclick="delLastWeight()">Undo</button></div>
-    </div>
-
-    <div class="div"></div>
-    <div class="lbl">Investments</div>
-    <div class="inv-total"><div><div class="inv-total-label">Total portfolio</div><div class="inv-total-val" id="inv-total-val">£0</div></div><i class="ti ti-trending-up" style="font-size:26px;color:var(--blue);opacity:.4"></i></div>
-    <div class="inv-grid">
-      <div class="inv-card"><div class="inv-icon" style="color:var(--green)"><i class="ti ti-piggy-bank"></i></div><div class="inv-label">Savings</div><div class="inv-val" id="sav-val">£0</div><div class="inv-note">Cash reserve</div></div>
-      <div class="inv-card"><div class="inv-icon" style="color:var(--blue)"><i class="ti ti-chart-line"></i></div><div class="inv-label">S&amp;P 500</div><div class="inv-val" id="sp-val">£0</div><div class="inv-note">Index fund</div></div>
-      <div class="inv-card full"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div><div class="inv-icon" style="color:var(--btc)"><i class="ti ti-currency-bitcoin"></i></div><div class="inv-label">Bitcoin</div><div class="inv-val" id="btc-val">£0</div><div class="inv-note">Digital asset</div></div><div style="text-align:right;padding-top:4px"><div style="font-family:'Barlow Condensed',sans-serif;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px">Live BTC/GBP</div><div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:600;color:var(--btc)" id="btc-price">…</div></div></div></div>
-    </div>
-    <div class="inv-inp-grid">
-      <div class="inv-inp-block"><div class="lbl">Savings</div><div class="irow"><input class="inp" type="number" inputmode="decimal" id="sav-in" placeholder="£"><button class="btn btn-gn" style="padding:9px 14px" onclick="setInv('sav','sav-in')">Set</button></div></div>
-      <div class="inv-inp-block"><div class="lbl">S&amp;P 500</div><div class="irow"><input class="inp" type="number" inputmode="decimal" id="sp-in" placeholder="£"><button class="btn btn-bl" style="padding:9px 14px" onclick="setInv('sp','sp-in')">Set</button></div></div>
-      <div class="inv-inp-block full"><div class="lbl">Bitcoin (£ current value of holdings)</div><div class="irow"><input class="inp" style="flex:1;width:auto" type="number" inputmode="decimal" id="btc-in" placeholder="£ value"><button class="btn btn-bt" onclick="setInv('btc','btc-in')">Set</button></div></div>
-    </div>
-    <div class="footer">SlaterTrained · Built different</div>
-  </div>
-
-  <!-- CALENDAR -->
-  <div id="tab-cal" class="tc">
-    <div class="week-nav"><button class="wn-btn" onclick="calShift(-1)"><i class="ti ti-chevron-left"></i></button><span class="week-label" id="cal-title">Month</span><button class="wn-btn" onclick="calShift(1)"><i class="ti ti-chevron-right"></i></button></div>
-    <div class="cal-dow" id="cal-dow"></div>
-    <div class="cal-grid" id="cal-grid"></div>
-    <div class="div"></div>
-    <div class="lbl" id="cal-day-lbl">Events</div>
-    <div id="cal-events"></div>
-    <div class="gc" style="margin-top:12px">
-      <div class="lbl">Add event</div>
-      <input class="inp" style="width:100%;margin-bottom:8px" type="text" id="ev-title" placeholder="Title">
-      <div style="display:flex;gap:8px;margin-bottom:8px">
-        <input class="inp" style="flex:1" type="date" id="ev-date">
-        <input class="inp" style="width:120px" type="time" id="ev-time">
-      </div>
-      <input class="inp" style="width:100%;margin-bottom:10px" type="text" id="ev-notes" placeholder="Notes (optional)">
-      <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-bottom:12px"><input type="checkbox" id="ev-weekly" style="width:18px;height:18px"> Repeat weekly for 12 weeks</label>
-      <button class="btn btn-bl" style="width:100%" onclick="addEvent()">Add to app calendar</button>
-    </div>
-    <div class="footer">SlaterTrained · Built different</div>
-  </div>
-
-  <!-- STATS -->
-  <div id="tab-stats" class="tc">
-    <div class="lvbadge"><div class="lvnum" id="lv-num">1</div><div><div class="lvname" id="lv-name">Apprentice</div><div class="lvsub" id="lv-sub">Keep stacking days</div></div></div>
-    <div class="gc" style="margin-bottom:18px">
-      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px">
-        <span class="lbl" style="margin:0">30-day consistency</span>
-        <span style="font-family:'Syne',sans-serif;font-size:22px;font-weight:700;color:var(--blue)" id="consist-val">0%</span>
-      </div>
-      <div class="gb-w"><div class="gb bl" id="consist-bar" style="width:0%"></div></div>
-      <div class="gm" style="margin-top:6px"><span id="consist-sub">0 of last 30 days won</span><span></span></div>
-    </div>
-    <div class="lbl">XP breakdown</div>
-    <div class="xr"><span class="xl">Total XP earned</span><span class="xv" id="xp-total">0</span></div>
-    <div class="xr"><span class="xl">Days completed</span><span class="xv" id="xp-days">0</span></div>
-    <div class="xr"><span class="xl">Best streak</span><span class="xv" id="xp-best">0</span></div>
-    <div class="xr"><span class="xl">Lock-in sessions</span><span class="xv" id="xp-focus">0</span></div>
-    <div class="xr"><span class="xl">Tasks ticked off</span><span class="xv" id="xp-tasks">0</span></div>
-    <div class="xr"><span class="xl">XP to next rank</span><span class="xv" id="xp-next">200 XP</span></div>
-
-    <div class="div"></div>
-    <div class="lbl">This week — split &amp; consistency</div>
-    <div class="day-grid" id="week-grid"></div>
-
-    <div class="div"></div>
-    <div class="lbl">Weekly self-score — rate 1 to 5</div>
-    <div class="gc">
-      <div id="ss-rows"></div>
-      <div id="ss-last" style="font-size:11px;color:var(--muted);margin:6px 0 10px"></div>
-      <button class="btn btn-bl" style="width:100%" onclick="saveScore()">Save this week's score</button>
-    </div>
-
-    <div class="div"></div>
-    <div class="lbl">Rank ladder</div>
-    <div id="rank-list"></div>
-
-    <div class="div"></div>
-    <div class="lbl">Backup — protect your data</div>
-    <div class="gc">
-      <div style="font-size:12px;color:var(--muted);line-height:1.45;margin-bottom:10px">Your data lives on this phone only. Copy this code somewhere safe (Notes, email). To restore, paste it back and tap Import.</div>
-      <div style="display:flex;gap:8px;margin-bottom:10px">
-        <button class="btn btn-bl" style="flex:1" onclick="copyBackup()">Copy backup code</button>
-        <button class="btn btn-mute" onclick="toggleBackup()">Show</button>
-      </div>
-      <textarea class="inp" id="backup-box" style="display:none;margin-bottom:10px;min-height:90px;font-size:11px;font-family:monospace" placeholder="Backup code appears here"></textarea>
-      <div class="lbl">Restore from a backup code</div>
-      <textarea class="inp" id="import-box" style="margin-bottom:10px;min-height:70px;font-size:11px;font-family:monospace" placeholder="Paste a backup code here"></textarea>
-      <button class="btn btn-gn" style="width:100%" onclick="importData()">Import &amp; restore</button>
-    </div>
-    <div class="footer">SlaterTrained · Built different</div>
-  </div>
-
-  </div></div>
-
-  <div class="nav">
-    <button class="nav-btn on" onclick="sw('today',this)"><i class="ti ti-check"></i><span>Today</span></button>
-    <button class="nav-btn" onclick="sw('content',this)"><i class="ti ti-bulb"></i><span>Content</span></button>
-    <button class="nav-btn" onclick="sw('leads',this)"><i class="ti ti-user-plus"></i><span>Leads</span></button>
-    <button class="nav-btn" onclick="sw('goals',this)"><i class="ti ti-target"></i><span>Goals</span></button>
-    <button class="nav-btn" onclick="sw('cal',this)"><i class="ti ti-calendar-event"></i><span>Calendar</span></button>
-    <button class="nav-btn" onclick="sw('stats',this)"><i class="ti ti-chart-bar"></i><span>Stats</span></button>
-  </div>
-
-  <div class="toast" id="toast"></div>
-
-  <div class="powerup" id="powerup" onclick="if(event.target===this)closePowerUp()">
-    <div class="pu-inner">
-      <div class="pu-icon"><i class="ti ti-flame-filled"></i></div>
-      <div class="pu-title">Day Complete</div>
-      <div class="pu-streak" id="pu-streak">1-day streak</div>
-      <div class="pu-xp" id="pu-xp">+0 XP today</div>
-      <div class="pu-rank" id="pu-rank">Apprentice</div>
-      <button class="btn btn-bl pu-btn" onclick="closePowerUp()">Lock it in</button>
-  <div class="settings" id="settings">
-    <div class="set-panel">
-      <div class="set-head"><span class="set-title">Settings</span><button class="set-close" onclick="closeSettings()"><i class="ti ti-x"></i></button></div>
-      <div class="lbl">Your goal targets</div>
-      <div class="set-field"><label>Client target</label><input class="inp" type="number" inputmode="numeric" id="set-cli"></div>
-      <div class="set-field"><label>Monthly revenue target (£)</label><input class="inp" type="number" inputmode="numeric" id="set-rev"></div>
-      <div class="set-field"><label>Cash collected goal (£)</label><input class="inp" type="number" inputmode="numeric" id="set-cash"></div>
-      <div class="set-field"><label>Dream purchase — name</label><input class="inp" type="text" id="set-fundname" placeholder="e.g. Audi TTS"></div>
-      <div class="set-field"><label>Dream purchase — target (£)</label><input class="inp" type="number" inputmode="numeric" id="set-fund"></div>
-      <button class="btn btn-bl" style="width:100%;margin-top:6px" onclick="saveSettings()">Save settings</button>
-    </div>
-  </div>
 </div>
 
 <script>
-const DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-const SPLIT=['Rest','Push','Pull','Legs','Rest','Upper','Lower'];
-const RANKS=[
-  {name:'Apprentice',sub:'Keep stacking days',xp:0},
-  {name:'Disciplined',sub:'Habits are forming',xp:200},
-  {name:'Operator',sub:'Locked in',xp:500},
-  {name:'Foreman',sub:'Leading yourself',xp:1000},
-  {name:'Top Dog',sub:'Business and body dialled',xp:2000},
-  {name:'Slater Standard',sub:'Full discipline god mode',xp:4000},
-];
-const PM_WORKOUT={t:'Gym session — log it',tag:'bd',xp:20};
-const REST_ONLY=[
-  {t:'20-min walk — active recovery',tag:'rec',xp:10},
-  {t:'5 min stretch or mobility work',tag:'rec',xp:5},
-  {t:'Read or listen to something that sharpens your mind',tag:'mnd',xp:5},
-];
-function getStage(){
-  const cli=S.cli||0;
-  if(cli<=2)return 1;
-  if(cli<=5)return 2;
-  if(cli<=9)return 3;
-  return 4;
-}
-function getStageTasks(){
-  const stage=getStage();
-  const am={core:[]},pm={core:[],label:''};
-  if(stage===1){
-    am.core=[
-      {t:'Write 2 hooks — open loop + specificity. Film at least one.',tag:'biz',xp:20},
-      {t:'DM 5 warm leads — voice note or direct offer',tag:'biz',xp:20},
-      {t:'Post every day. No excuses. CTA: comment BUILD',tag:'biz',xp:15},
-      {t:'Reply to every comment + DM within the hour',tag:'biz',xp:15},
-    ];
-    pm.core=[
-      {t:'Hit macro targets for the day',tag:'bd',xp:10},
-      {t:'Whiteboard review: did today move the needle?',tag:'pm',xp:5},
-    ];
-    pm.label='Stage 1 — Grind. Get clients at all costs.';
-  } else if(stage===2){
-    am.core=[
-      {t:'Write 1 hook — open loop + specificity (number, timeframe, tradie ID)',tag:'biz',xp:15},
-      {t:'Post today’s piece with the CTA in the caption',tag:'biz',xp:15},
-      {t:'Reply to every comment + DM, push leads to "Comment BUILD"',tag:'biz',xp:15},
-      {t:'Book 1 sales call today',tag:'biz',xp:20},
-    ];
-    pm.core=[
-      {t:'Complete all client check-ins for today',tag:'biz',xp:15},
-      {t:'Ask 1 client for a testimonial or progress photo',tag:'biz',xp:10},
-      {t:'Hit macro targets for the day',tag:'bd',xp:10},
-      {t:'Whiteboard review: did today move the needle?',tag:'pm',xp:5},
-    ];
-    pm.label='Stage 2 — Traction. Prove the model.';
-  } else if(stage===3){
-    am.core=[
-      {t:'Batch content today — write 2 scripts + film 1',tag:'biz',xp:20},
-      {t:'Post 4x this week — quality + CTA every time',tag:'biz',xp:15},
-      {t:'Reply to DMs + comments — push warm leads to BUILD',tag:'biz',xp:10},
-    ];
-    pm.core=[
-      {t:'Complete all client check-ins — log their results',tag:'biz',xp:20},
-      {t:'Track every client’s progress this week',tag:'biz',xp:15},
-      {t:'Have 1 upsell conversation with a current client',tag:'biz',xp:15},
-      {t:'Review your onboarding — is it tight enough?',tag:'biz',xp:10},
-      {t:'Hit macro targets for the day',tag:'bd',xp:10},
-      {t:'Whiteboard review: did today move the needle?',tag:'pm',xp:5},
-    ];
-    pm.label='Stage 3 — Building. Systems + retention.';
-  } else {
-    am.core=[
-      {t:'Post 3x this week — content that attracts dream clients',tag:'biz',xp:15},
-      {t:'Reply to DMs + comments — protect your reputation',tag:'biz',xp:10},
-      {t:'Promote your waitlist in at least 1 piece of content',tag:'biz',xp:15},
-    ];
-    pm.core=[
-      {t:'Monthly review with every client — results + next 30 days',tag:'biz',xp:20},
-      {t:'Ask 2 happy clients for referrals today',tag:'biz',xp:20},
-      {t:'Review your pricing — are you charging what you’re worth?',tag:'biz',xp:10},
-      {t:'Identify your weakest client relationship and fix it',tag:'biz',xp:15},
-      {t:'Hit macro targets for the day',tag:'bd',xp:10},
-      {t:'Whiteboard review: did today move the needle?',tag:'pm',xp:5},
-    ];
-    pm.label='Stage 4 — Top Dog. Scale + protect.';
-  }
-  return {am,pm,stage};
-}
-const WK_AM=[
-  {t:'Write 2 scripts — Hook \u2192 Problem \u2192 Tease \u2192 CTA \u2192 Automation',tag:'biz',xp:30},
-  {t:'Film 2 talking heads from this week\u2019s scripts',tag:'biz',xp:25},
-  {t:'Cut each script into a carousel + short-form reel',tag:'biz',xp:25},
-  {t:'Film 1 documenting clip — show who you are',tag:'biz',xp:15},
-];
-const WK_PM=[
-  {t:'Schedule the week\u2019s posts, CTA in every caption',tag:'biz',xp:15},
-  {t:'Gym or active session',tag:'bd',xp:20},
-  {t:'Meal prep for the week ahead',tag:'bd',xp:15},
-];
-const modeMap=[{min:0,label:'Foundation'},{min:7,label:'Locked In'},{min:14,label:'Building'},{min:21,label:'Forging'},{min:30,label:'Top Dog'}];
-const SS_METRICS=[['content','Content'],['outreach','Outreach'],['training','Training'],['recovery','Recovery'],['mindset','Mindset']];
-
-let S={
-  totalXp:0,daysDone:0,tasksDoneTotal:0,bestStreak:0,
-  todayXp:0,todayDone:0,streak:0,
-  cli:0,rev:0,cash:8000,audi:0,
-  sav:0,sp:0,btc:0,
-  todayChecked:[],todayWon:false,
-  lastActiveDate:null,
-  wonDates:[],events:[],eventsSeeded:false,
-  scripts:[],leads:[],leadsSeeded:false,selfScores:[],weights:[],
-  customDaily:[],bonus:[],
-  focusActive:null,focusTodayMin:0,focusSessions:0,focusMinutes:0,
-  tgt:{cli:4,rev:5000,cash:10000,fundName:'Audi TTS',fund:25000},
-  metricsToday:{water:0,sleep:'',steps:''}
-};
-try{const r=localStorage.getItem('slater_ios');if(r)S=Object.assign(S,JSON.parse(r));}catch(e){}
-if(!S.tgt)S.tgt={cli:4,rev:5000,cash:10000,fundName:'Audi TTS',fund:25000};
-if(!S.metricsToday)S.metricsToday={water:0,sleep:'',steps:''};
-function save(){try{localStorage.setItem('slater_ios',JSON.stringify(S));}catch(e){}}
-function esc(s){return(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
-function dateKey(d){const y=d.getFullYear();const m=String(d.getMonth()+1).padStart(2,'0');const day=String(d.getDate()).padStart(2,'0');return y+'-'+m+'-'+day;}
-function daysBetween(a,b){return Math.round((new Date(b+'T00:00:00')-new Date(a+'T00:00:00'))/86400000);}
-
-const now=new Date();
-const todayKey=dateKey(now);
-
-let rolloverMsg=null;
-(function rollover(){
-  if(!S.lastActiveDate){S.lastActiveDate=todayKey;save();return;}
-  if(S.lastActiveDate===todayKey)return;
-  const gap=daysBetween(S.lastActiveDate,todayKey);
-  const leavingDayWon=S.todayWon;
-  if(leavingDayWon && gap===1){rolloverMsg={type:'kept',text:'New day. Streak alive — go again.'};}
-  else if(gap===1 && !leavingDayWon){if(S.streak>0)rolloverMsg={type:'broke',text:'Streak broken. Back to day 1.'};S.streak=0;}
-  else {if(S.streak>0)rolloverMsg={type:'broke',text:'Missed days. Streak reset.'};S.streak=0;}
-  S.todayChecked=[];S.todayXp=0;S.todayDone=0;S.todayWon=false;S.bonus=[];S.focusTodayMin=0;S.metricsToday={water:0,sleep:'',steps:''};S.lastActiveDate=todayKey;save();
-})();
-
-const dow=now.getDay();
-const splitIdx=(dow+6)%7;
-const todaySplit=SPLIT[splitIdx];
-const isRestDay=todaySplit==='Rest';
-const iceToday=(S.streak%2===0)?'shower':'bath';
-
-/* MONTHLY RESET */
-const thisMonth=new Date().toISOString().slice(0,7);
-if(S.lastMonth&&S.lastMonth!==thisMonth){
-  if(!S.monthlyArchive)S.monthlyArchive=[];
-  S.monthlyArchive.push({month:S.lastMonth,cli:S.cli,rev:S.rev,cash:S.cash,audi:S.audi});
-  S.cli=0;S.rev=0;S.cash=0;S.audi=0;
-  S.hiddenGoals=[];
-  (S.clients||[]).forEach(c=>{c.checkedIn=false;c.checkedInDate='';});
-  rolloverMsg={type:'month',text:'New month — targets reset. Let’s go again.'};
-}
-S.lastMonth=thisMonth;
-save();
-document.getElementById('ice-txt').textContent=iceToday==='shower'?'Cold shower — 5am':'Ice bath — 5am';
-document.getElementById('split-txt').textContent=todaySplit;
-if(isRestDay){document.getElementById('split-pill').style.display='none';document.getElementById('rest-pill').style.display='inline-flex';}
-document.getElementById('hdate').textContent=now.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
-
-let allTasks=[];
-function buildTasks(){
-  const amEl=document.getElementById('am-tasks');
-  const pmEl=document.getElementById('pm-tasks');
-  amEl.innerHTML='';pmEl.innerHTML='';allTasks=[];
-  const {am,pm,stage}=getStageTasks();
-  const iceTask=iceToday==='shower'?{t:'Cold shower — 2 min. First thing. No negotiation.',tag:'ice',xp:15}:{t:'Ice bath — 5 min. First thing.',tag:'ice',xp:20};
-  const amList=[iceTask,...am.core];
-  const pmList=isRestDay?[...REST_ONLY,...pm.core]:[PM_WORKOUT,...pm.core];
-  const stageLabels=['','Grind','Traction','Building','Top Dog'];
-  document.getElementById('pm-lbl').textContent=isRestDay?'Rest day — discipline block':'After work block';
-  const notice=document.getElementById('unlock-notice');
-  notice.style.display='flex';
-  notice.innerHTML='<i class="ti ti-chart-bar"></i>&nbsp;Stage '+stage+' — '+stageLabels[stage]+' &mdash; '+pm.label.split('. ').slice(1).join('. ');
-  amList.forEach((task,i)=>{const key='am-'+i;allTasks.push({key,xp:task.xp});amEl.appendChild(makeRow(task,key,S.todayChecked.includes(key)));});
-  pmList.forEach((task,i)=>{const key='pm-'+i;allTasks.push({key,xp:task.xp});pmEl.appendChild(makeRow(task,key,S.todayChecked.includes(key)));});
-  const cdEl=document.getElementById('cd-tasks');const cdBlock=document.getElementById('cd-block');
-  cdEl.innerHTML='';
-  const cds=S.customDaily||[];
-  cdBlock.style.display=cds.length?'block':'none';
-  cds.forEach(c=>{const key='cd-'+c.id;allTasks.push({key,xp:c.xp});cdEl.appendChild(makeCustomRow(c,key,S.todayChecked.includes(key),'ngo'));});
-  updatePB();
-}
-function makeCustomRow(c,key,done,type){
-  const d=document.createElement('div');
-  d.className='tr'+(done?' done':'');
-  const tag=type==='ngo'?'ngo':'bonus';
-  const tagtxt=type==='ngo'?'Daily':'Bonus';
-  d.innerHTML='<div class="chk"><div class="dot"></div></div><div class="tt">'+esc(c.text)+'</div><span class="tg tg-'+tag+'">'+tagtxt+'</span><button class="tr-del">×</button>';
-  d.addEventListener('click',function(ev){if(ev.target.closest('.tr-del'))return;if(type==='ngo')toggleTask(d,key,c.xp);else toggleBonus(d,c);});
-  d.querySelector('.tr-del').addEventListener('click',function(ev){ev.stopPropagation();if(type==='ngo')delCustomDaily(c.id);else delBonus(c.id);});
-  return d;
-}
-function toggleBonus(row,c){
-  c.done=!c.done;row.classList.toggle('done');
-  if(c.done){S.todayXp+=c.xp;S.totalXp+=c.xp;S.tasksDoneTotal++;}
-  else{S.todayXp-=c.xp;S.totalXp-=c.xp;S.tasksDoneTotal--;}
-  save();updatePB();updateHeader();
-}
-function renderBonus(){
-  const el=document.getElementById('bonus-tasks');if(!el)return;el.innerHTML='';
-  const list=(S.bonus||[]).filter(b=>b.date===todayKey);
-  if(list.length===0){el.innerHTML='<div style="font-size:13px;color:var(--muted);padding:2px 0 6px">No bonus reps logged yet today.</div>';return;}
-  list.forEach(c=>{el.appendChild(makeCustomRow(c,null,c.done,'bonus'));});
-}
-function addCustomTask(){
-  const txt=document.getElementById('ct-text').value.trim();
-  if(!txt){showToast('Type a task first',true);return;}
-  const daily=document.getElementById('ct-daily').checked;
-  if(daily){
-    if(!S.customDaily)S.customDaily=[];
-    S.customDaily.push({id:Date.now().toString(36),text:txt,xp:10});
-    document.getElementById('ct-text').value='';document.getElementById('ct-daily').checked=false;
-    save();buildTasks();updatePB();updateHeader();showToast('Non-negotiable locked in',false);
-  } else {
-    if(!S.bonus)S.bonus=[];
-    S.bonus.push({id:Date.now().toString(36),text:txt,xp:10,date:todayKey,done:false});
-    document.getElementById('ct-text').value='';
-    save();renderBonus();showToast('Bonus rep added — tick it for +10',false);
-  }
-}
-function delCustomDaily(id){
-  const key='cd-'+id;
-  if(S.todayChecked.includes(key)){const c=(S.customDaily||[]).find(x=>x.id===id);const xp=c?c.xp:0;S.todayChecked=S.todayChecked.filter(k=>k!==key);S.todayDone--;S.todayXp-=xp;S.totalXp-=xp;S.tasksDoneTotal--;}
-  S.customDaily=(S.customDaily||[]).filter(x=>x.id!==id);
-  save();buildTasks();updatePB();updateHeader();
-}
-function delBonus(id){
-  const c=(S.bonus||[]).find(x=>x.id===id);
-  if(c&&c.done){S.todayXp-=c.xp;S.totalXp-=c.xp;S.tasksDoneTotal--;}
-  S.bonus=(S.bonus||[]).filter(x=>x.id!==id);
-  save();renderBonus();updatePB();updateHeader();
-}
-function makeRow(task,key,done){
-  const d=document.createElement('div');
-  d.className='tr'+(done?' done':'');
-  d.innerHTML='<div class="chk"><div class="dot"></div></div><div class="tt">'+task.t+'</div><span class="tg tg-'+task.tag+'">'+tagLabel(task.tag)+'</span>';
-  d.addEventListener('click',function(){toggleTask(d,key,task.xp);});
-  return d;
-}
-function tagLabel(t){return{biz:'Business',bd:'Body',ice:'Recovery',rec:'Recovery',mnd:'Mindset',pm:'Evening'}[t]||t;}
-function toggleTask(row,key,xp){
-  const wasDone=row.classList.contains('done');
-  row.classList.toggle('done');
-  if(!wasDone){S.todayXp+=xp;S.todayDone++;S.totalXp+=xp;S.tasksDoneTotal++;S.todayChecked.push(key);}
-  else{S.todayXp-=xp;S.todayDone--;S.totalXp-=xp;S.tasksDoneTotal--;S.todayChecked=S.todayChecked.filter(k=>k!==key);}
-  checkWin();save();updatePB();updateHeader();
-}
-function checkWin(){
-  const total=allTasks.length;
-  const complete=total>0 && S.todayDone>=total;
-  if(complete && !S.todayWon){
-    S.todayWon=true;S.streak++;S.daysDone++;
-    if(!S.wonDates.includes(todayKey))S.wonDates.push(todayKey);
-    if(S.streak>S.bestStreak)S.bestStreak=S.streak;
-    showPowerUp();
-  } else if(!complete && S.todayWon){
-    S.todayWon=false;S.streak=Math.max(0,S.streak-1);S.daysDone=Math.max(0,S.daysDone-1);
-    S.wonDates=S.wonDates.filter(d=>d!==todayKey);
-  }
-}
-function updatePB(){
-  const total=allTasks.length;
-  const pct=total?Math.round((S.todayDone/total)*100):0;
-  document.getElementById('pb').style.width=pct+'%';
-  document.getElementById('tc-label').textContent=S.todayDone+' / '+total+' tasks';
-  document.getElementById('xp-today').textContent='+'+S.todayXp+' XP';
-}
-function updateHeader(){
-  document.getElementById('sc').textContent=S.streak;
-  const mode=[...modeMap].reverse().find(m=>S.streak>=m.min);
-  const dd=S.streak===0?1:S.streak+(S.todayWon?0:1);
-  document.getElementById('day-mode-txt').textContent='Day '+dd+' — '+mode.label;
-}
-function showPowerUp(){
-  document.getElementById('pu-streak').textContent=S.streak+'-day streak';
-  document.getElementById('pu-xp').textContent='+'+S.todayXp+' XP today';
-  document.getElementById('pu-rank').textContent=getRank(S.totalXp).name;
-  document.getElementById('powerup').classList.add('show');
-}
-function closePowerUp(){document.getElementById('powerup').classList.remove('show');}
-let toastTimer=null;
-function showToast(msg,broke){
-  const t=document.getElementById('toast');
-  t.textContent=msg;t.className='toast show'+(broke?' broke':'');
-  clearTimeout(toastTimer);
-  toastTimer=setTimeout(()=>{t.className='toast'+(broke?' broke':'');},2600);
-}
-
-/* GOALS */
-function adj(key,delta){if(key==='cli')S.cli=Math.max(0,Math.min(S.tgt.cli,S.cli+delta));save();renderGoals();}
-function tgtMax(key){return key==='rev'?S.tgt.rev:key==='cash'?S.tgt.cash:key==='audi'?S.tgt.fund:1e12;}
-function addNum(key,inputId){const v=parseFloat(document.getElementById(inputId).value)||0;S[key]=Math.min(tgtMax(key),Math.max(0,(S[key]||0)+v));document.getElementById(inputId).value='';save();renderGoals();}
-function subNum(key,inputId){const v=parseFloat(document.getElementById(inputId).value)||0;S[key]=Math.max(0,(S[key]||0)-v);document.getElementById(inputId).value='';save();renderGoals();showToast('-£'+v+' removed',false);}
-function addQuick(key,amt){if(amt<0){S[key]=Math.max(0,(S[key]||0)+amt);save();renderGoals();showToast(amt+' removed',false);}else{S[key]=Math.min(tgtMax(key),(S[key]||0)+amt);save();renderGoals();showToast('+'+amt+' logged',false);}}
-function hideFixedGoal(key){
-  if(!S.hiddenGoals)S.hiddenGoals=[];
-  if(!S.hiddenGoals.includes(key))S.hiddenGoals.push(key);
-  save();applyHiddenGoals();
-}
-function applyHiddenGoals(){
-  ['cli','rev','cash','audi'].forEach(k=>{
-    const el=document.getElementById('gc-'+k);
-    if(el)el.style.display=(S.hiddenGoals||[]).includes(k)?'none':'block';
+// Mobile tap fix - prevent 300ms delay
+function addTap(id, fn) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  var tapped = false;
+  el.addEventListener('touchend', function(e) {
+    e.preventDefault();
+    if (!tapped) { tapped = true; fn(); setTimeout(function(){ tapped=false; }, 300); }
   });
+  el.addEventListener('click', fn);
 }
-/* CUSTOM GOALS */
-function addCustomGoal(){
-  const name=document.getElementById('cg-name').value.trim();
-  const target=parseFloat(document.getElementById('cg-target').value)||0;
-  const unit=document.getElementById('cg-unit').value.trim();
-  if(!name||!target){showToast('Add a name and target',true);return;}
-  if(!S.customGoals)S.customGoals=[];
-  S.customGoals.push({id:'cg'+Date.now(),name,target,unit,current:0});
-  document.getElementById('cg-name').value='';document.getElementById('cg-target').value='';document.getElementById('cg-unit').value='';
-  save();renderCustomGoals();showToast('Goal created',false);
-}
-function adjCustomGoal(id,amount){
-  const g=(S.customGoals||[]).find(x=>x.id===id);if(!g)return;
-  const inp=document.getElementById('cgi-'+id);
-  const v=inp?parseFloat(inp.value)||amount:amount;
-  g.current=Math.max(0,g.current+v);
-  if(inp)inp.value='';
-  save();renderCustomGoals();
-}
-function delCustomGoal(id){
-  S.customGoals=(S.customGoals||[]).filter(x=>x.id!==id);
-  save();renderCustomGoals();
-}
-const CG_PALETTES=[
-  {bar:'#4F8EFF',icon:'var(--blue)',btn:'btn-bl'},
-  {bar:'#4FD17A',icon:'var(--green)',btn:'btn-gn'},
-  {bar:'#FFB830',icon:'var(--gold)',btn:'btn-go'},
-  {bar:'#FF5A5A',icon:'var(--red)',btn:'btn-mute'},
-  {bar:'#82C8FF',icon:'var(--ice)',btn:'btn-bl'},
-  {bar:'#F7931A',icon:'var(--btc)',btn:'btn-bt'},
-];
-function renderCustomGoals(){
-  const el=document.getElementById('custom-goals-list');if(!el)return;el.innerHTML='';
-  const list=S.customGoals||[];
-  if(list.length===0){el.innerHTML='<div style="font-size:13px;color:var(--muted);padding:4px 0 10px">No custom goals yet. Create one below.</div>';return;}
-  list.forEach((g,i)=>{
-    const pal=CG_PALETTES[i%CG_PALETTES.length];
-    const pct=g.target?Math.min(100,Math.round((g.current/g.target)*100)):0;
-    const card=document.createElement('div');card.className='gc';card.style.marginBottom='9px';
-    card.innerHTML='<div class="gt" style="justify-content:space-between"><span style="color:'+pal.icon+'">'+esc(g.name)+'</span><button class="tr-del" data-cgid="'+g.id+'"><i class="ti ti-x"></i></button></div>'+
-      '<div class="gb-w"><div class="gb" style="width:'+pct+'%;background:'+pal.bar+'"></div></div>'+
-      '<div class="gm"><span>'+g.current+(g.unit?' '+g.unit:'')+' / '+g.target+(g.unit?' '+g.unit:'')+'</span><span style="color:'+pal.bar+'">'+pct+'%</span></div>'+
-      '<div class="irow"><input class="inp" id="cgi-'+g.id+'" type="number" inputmode="decimal" placeholder="Amount">'+
-      '<button class="btn '+pal.btn+'" data-cgadd="'+g.id+'">+ Add</button>'+
-      '<button class="btn btn-mute" data-cgsub="'+g.id+'">− Sub</button></div>';
-    card.querySelector('[data-cgid]').addEventListener('click',function(){delCustomGoal(g.id);});
-    card.querySelector('[data-cgadd]').addEventListener('click',function(){adjCG(g.id,1);});
-    card.querySelector('[data-cgsub]').addEventListener('click',function(){adjCG(g.id,-1);});
-    el.appendChild(card);
-  });
-}
-function adjCG(id,sign){
-  const g=(S.customGoals||[]).find(x=>x.id===id);if(!g)return;
-  const inp=document.getElementById('cgi-'+id);
-  const v=inp?parseFloat(inp.value)||0:0;
-  if(v===0){showToast('Enter an amount first',true);return;}
-  g.current=Math.max(0,g.current+sign*v);
-  if(inp)inp.value='';
-  save();renderCustomGoals();
-  showToast((sign>0?'+':'-')+v+(g.unit?' '+g.unit:'')+' logged',false);
+var D = {name:'',age:0,weight:0,height:0,job:'',activity:'',training:'',goal:'',diet:'',sleep:'',struggle:'',email:''};
+var currentScreen = 's1';
+
+function show(id) {
+  document.querySelectorAll('.screen').forEach(function(el){ el.classList.remove('show'); });
+  document.getElementById(id).classList.add('show');
+  currentScreen = id;
+  window.scrollTo(0,0);
 }
 
-function openSettings(){
-  document.getElementById('set-cli').value=S.tgt.cli;
-  document.getElementById('set-rev').value=S.tgt.rev;
-  document.getElementById('set-cash').value=S.tgt.cash;
-  document.getElementById('set-fundname').value=S.tgt.fundName;
-  document.getElementById('set-fund').value=S.tgt.fund;
-  document.getElementById('settings').classList.add('show');
-}
-function closeSettings(){document.getElementById('settings').classList.remove('show');}
-function saveSettings(){
-  const cli=parseInt(document.getElementById('set-cli').value)||S.tgt.cli;
-  const rev=parseFloat(document.getElementById('set-rev').value)||S.tgt.rev;
-  const cash=parseFloat(document.getElementById('set-cash').value)||S.tgt.cash;
-  const fundName=document.getElementById('set-fundname').value.trim()||S.tgt.fundName;
-  const fund=parseFloat(document.getElementById('set-fund').value)||S.tgt.fund;
-  S.tgt={cli:Math.max(1,cli),rev:Math.max(1,rev),cash:Math.max(1,cash),fundName:fundName,fund:Math.max(1,fund)};
-  S.cli=Math.min(S.cli,S.tgt.cli);
-  save();renderGoals();closeSettings();showToast('Settings saved',false);
-}
-function setInv(key,inputId){const v=parseFloat(document.getElementById(inputId).value)||0;if(v>=0)S[key]=v;document.getElementById(inputId).value='';save();renderGoals();}
-function renderGoals(){
-  const T=S.tgt;
-  document.getElementById('cli-title').textContent='Gain '+T.cli+' new clients';
-  document.getElementById('audi-title').textContent=T.fundName+' fund';
-  [
-    {k:'cli',max:T.cli,bar:'cli-bar',lbl:'cli-lbl',pct:'cli-pct',fmt:v=>Math.round(v)+' / '+T.cli+' clients'},
-    {k:'rev',max:T.rev,bar:'rev-bar',lbl:'rev-lbl',pct:'rev-pct',fmt:v=>'£'+Math.round(v).toLocaleString()+' / £'+T.rev.toLocaleString()},
-    {k:'cash',max:T.cash,bar:'cash-bar',lbl:'cash-lbl',pct:'cash-pct',fmt:v=>'£'+Math.round(v).toLocaleString()+' / £'+T.cash.toLocaleString()},
-    {k:'audi',max:T.fund,bar:'audi-bar',lbl:'audi-lbl',pct:'audi-pct',fmt:v=>'£'+Math.round(v).toLocaleString()+' / £'+T.fund.toLocaleString()},
-  ].forEach(x=>{const p=x.max?Math.round((S[x.k]/x.max)*100):0;document.getElementById(x.bar).style.width=Math.min(100,p)+'%';document.getElementById(x.lbl).textContent=x.fmt(S[x.k]);document.getElementById(x.pct).textContent=p+'%';});
-  document.getElementById('sav-val').textContent='£'+Math.round(S.sav).toLocaleString();
-  document.getElementById('sp-val').textContent='£'+Math.round(S.sp).toLocaleString();
-  document.getElementById('btc-val').textContent='£'+Math.round(S.btc).toLocaleString();
-  document.getElementById('inv-total-val').textContent='£'+Math.round(S.sav+S.sp+S.btc).toLocaleString();
-  renderWeight();
-  renderCustomGoals();
-  applyHiddenGoals();
-}
-async function fetchBtc(){
-  try{const r=await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=gbp');if(!r.ok)return;const d=await r.json();const p=d&&d.bitcoin&&d.bitcoin.gbp;document.getElementById('btc-price').textContent=p?'£'+Math.round(p).toLocaleString():'—';}catch(e){document.getElementById('btc-price').textContent='—';}
-}
-fetchBtc();
-
-/* WEIGHT */
-function addWeight(){
-  const v=parseFloat(document.getElementById('w-in').value);
-  if(!v||v<=0){showToast('Enter a weight',true);return;}
-  if(!S.weights)S.weights=[];
-  const existing=S.weights.find(w=>w.date===todayKey);
-  if(existing)existing.kg=v; else S.weights.push({date:todayKey,kg:v});
-  document.getElementById('w-in').value='';save();renderWeight();showToast('Weight logged — '+v+'kg',false);
-}
-function delLastWeight(){
-  if(!S.weights||!S.weights.length)return;
-  S.weights.pop();save();renderWeight();showToast('Last entry removed',false);
-}
-function renderWeight(){
-  const ws=(S.weights||[]).slice().sort((a,b)=>a.date.localeCompare(b.date));
-  const latest=ws.length?ws[ws.length-1].kg:null;
-  document.getElementById('w-latest').textContent=latest!=null?latest+' kg':'—';
-  const wChange=document.getElementById('w-change');
-  const wLow=document.getElementById('w-low');
-  const wHigh=document.getElementById('w-high');
-  const wEntries=document.getElementById('w-entries');
-  if(ws.length>=2){
-    const diff=(ws[ws.length-1].kg-ws[0].kg);
-    wChange.textContent=(diff>0?'+':'')+diff.toFixed(1)+' kg';
-    wChange.style.color=diff>0?'var(--red)':diff<0?'var(--green)':'var(--text)';
-  } else {wChange.textContent='—';wChange.style.color='';}
-  if(ws.length){
-    const vals=ws.map(w=>w.kg);
-    wLow.textContent=Math.min(...vals).toFixed(1)+' kg';
-    wHigh.textContent=Math.max(...vals).toFixed(1)+' kg';
-    wEntries.textContent=ws.length+' entr'+(ws.length===1?'y':'ies')+' — started '+ws[0].date;
-  } else {if(wLow)wLow.textContent='—';if(wHigh)wHigh.textContent='—';if(wEntries)wEntries.textContent='No entries yet';}
-  renderWeightChart(ws);
-}
-function renderWeightChart(ws){
-  const canvas=document.getElementById('w-chart');
-  if(!canvas)return;
-  const dpr=window.devicePixelRatio||1;
-  const W=canvas.offsetWidth||300;
-  const H=160;
-  canvas.width=W*dpr;canvas.height=H*dpr;
-  canvas.style.width=W+'px';canvas.style.height=H+'px';
-  const ctx=canvas.getContext('2d');
-  ctx.scale(dpr,dpr);
-  ctx.clearRect(0,0,W,H);
-  const pts=ws.slice(-20);
-  if(pts.length<2){
-    ctx.fillStyle='rgba(238,242,255,0.25)';ctx.font='13px DM Sans';ctx.textAlign='center';
-    ctx.fillText('Log 2+ entries to see your trend',W/2,H/2);return;
-  }
-  const vals=pts.map(p=>p.kg);
-  const minV=Math.min(...vals),maxV=Math.max(...vals),range=(maxV-minV)||0.5;
-  const pad={t:16,r:8,b:32,l:44};
-  const cw=W-pad.l-pad.r,ch=H-pad.t-pad.b;
-  const toX=i=>pad.l+(i/(pts.length-1))*cw;
-  const toY=v=>pad.t+ch-(((v-minV)/range)*ch);
-  for(let i=0;i<=4;i++){
-    const v=minV+(range/4)*i;const y=toY(v);
-    ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(W-pad.r,y);
-    ctx.strokeStyle='rgba(238,242,255,0.07)';ctx.lineWidth=1;ctx.stroke();
-    ctx.fillStyle='rgba(238,242,255,0.35)';ctx.font='10px DM Sans';ctx.textAlign='right';
-    ctx.fillText(v.toFixed(1),pad.l-6,y+3.5);
-  }
-  const grad=ctx.createLinearGradient(0,pad.t,0,H-pad.b);
-  grad.addColorStop(0,'rgba(79,142,255,0.3)');grad.addColorStop(1,'rgba(79,142,255,0.02)');
-  ctx.beginPath();
-  pts.forEach((p,i)=>{i===0?ctx.moveTo(toX(i),toY(p.kg)):ctx.lineTo(toX(i),toY(p.kg));});
-  ctx.lineTo(toX(pts.length-1),H-pad.b);ctx.lineTo(toX(0),H-pad.b);ctx.closePath();
-  ctx.fillStyle=grad;ctx.fill();
-  ctx.beginPath();
-  pts.forEach((p,i)=>{i===0?ctx.moveTo(toX(i),toY(p.kg)):ctx.lineTo(toX(i),toY(p.kg));});
-  ctx.strokeStyle='#4F8EFF';ctx.lineWidth=2;ctx.lineJoin='round';ctx.stroke();
-  pts.forEach((p,i)=>{
-    const x=toX(i),y=toY(p.kg);
-    ctx.beginPath();ctx.arc(x,y,3,0,Math.PI*2);
-    ctx.fillStyle='#4F8EFF';ctx.fill();
-    ctx.strokeStyle='#06080F';ctx.lineWidth=1.5;ctx.stroke();
-    if(i===0||i===pts.length-1||pts.length<=8){
-      ctx.fillStyle='rgba(238,242,255,0.4)';ctx.font='9px DM Sans';ctx.textAlign='center';
-      ctx.fillText(p.date.slice(5),x,H-pad.b+12);
+function updateProgress(step) {
+  for (var i = 1; i <= 8; i++) {
+    var dot = document.getElementById('sd' + i);
+    var lbl = document.getElementById('sl' + i);
+    if (i < step) {
+      dot.className = 'sdot done';
+      lbl.className = 'slbl done';
+    } else if (i === step) {
+      dot.className = 'sdot active';
+      lbl.className = 'slbl active';
+    } else {
+      dot.className = 'sdot';
+      lbl.className = 'slbl';
     }
-  });
-}
-
-
-/* CLIENT ROSTER */
-const TIER_COLOURS={'Starter':'var(--green)','Tradie Transformation':'var(--blue)','Top Dog Physique':'var(--gold)'};
-const TIER_SHORT={'Starter':'Starter','Tradie Transformation':'Tradie Trans.','Top Dog Physique':'Top Dog'};
-function addClient(){
-  const name=document.getElementById('cr-name').value.trim();
-  const tier=document.getElementById('cr-tier').value;
-  const focus=document.getElementById('cr-focus').value.trim();
-  const checkin=document.getElementById('cr-checkin').value.trim();
-  if(!name){showToast('Enter a client name',true);return;}
-  if(!S.clients)S.clients=[];
-  S.clients.push({id:'cl'+Date.now(),name,tier,focus,checkin,checkedIn:false,checkedInDate:''});
-  document.getElementById('cr-name').value='';
-  document.getElementById('cr-focus').value='';
-  document.getElementById('cr-checkin').value='';
-  save();renderClients();showToast(name+' added',false);
-}
-function toggleCheckIn(id){
-  const c=(S.clients||[]).find(x=>x.id===id);if(!c)return;
-  c.checkedIn=!c.checkedIn;c.checkedInDate=c.checkedIn?todayKey:'';
-  save();renderClients();
-}
-function delClient(id){
-  S.clients=(S.clients||[]).filter(x=>x.id!==id);save();renderClients();
-}
-function renderClients(){
-  const el=document.getElementById('client-roster-list');if(!el)return;
-  const list=S.clients||[];
-  if(!list.length){el.innerHTML='<div style="font-size:13px;color:var(--muted);padding:4px 0 10px">No clients yet. Add one below.</div>';return;}
-  el.innerHTML='';
-  const done=list.filter(c=>c.checkedIn).length;
-  const summary=document.createElement('div');
-  summary.style.cssText='display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;';
-  summary.innerHTML='<span style="font-size:13px;color:var(--muted)">'+list.length+' clients</span>'+
-    '<span style="font-size:13px;font-weight:600;color:'+(done===list.length&&list.length>0?'var(--green)':'var(--blue)')+'">'+done+'/'+list.length+' checked in</span>';
-  el.appendChild(summary);
-  list.forEach(c=>{
-    const col=TIER_COLOURS[c.tier]||'var(--blue)';
-    const row=document.createElement('div');
-    row.style.cssText='padding:10px 12px;background:var(--s2);border-radius:11px;margin-bottom:7px;border:.5px solid var(--border);';
-    row.innerHTML=
-      '<div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">'+
-        '<button style="width:22px;height:22px;border-radius:50%;border:2px solid '+(c.checkedIn?col:'var(--border)')+';background:'+(c.checkedIn?col:'transparent')+';flex-shrink:0;cursor:pointer;display:flex;align-items:center;justify-content:center;" data-ci="'+c.id+'">'+
-        (c.checkedIn?'<span style="color:#06080F;font-size:11px;font-weight:700">&#10003;</span>':'')+
-        '</button>'+
-        '<div style="flex:1;">'+
-          '<div style="display:flex;justify-content:space-between;align-items:center;">'+
-            '<div style="font-size:14px;font-weight:600;color:var(--text);">'+esc(c.name)+'</div>'+
-            '<div style="font-size:11px;color:'+col+';font-family:Barlow Condensed,sans-serif;letter-spacing:.05em">'+TIER_SHORT[c.tier]+'</div>'+
-          '</div>'+
-        '</div>'+
-        '<button class="tr-del" data-cldel="'+c.id+'">&#215;</button>'+
-      '</div>'+
-      (c.focus?'<div style="font-size:12px;color:var(--green);margin-bottom:4px;line-height:1.3">&#128293; '+esc(c.focus)+'</div>':'')+
-      (c.checkin?'<div style="font-size:12px;color:var(--blue);margin-bottom:8px;line-height:1.3">&#128203; '+esc(c.checkin)+'</div>':'')+
-      '<div style="display:flex;gap:6px;">'+
-        '<input placeholder="Focus area..." data-cf="'+c.id+'" style="flex:1;font-size:11px;padding:5px 8px;border-radius:7px;border:.5px solid var(--border);background:var(--s1);color:var(--text);" value="'+esc(c.focus||'')+'">'+
-        '<input placeholder="Check-in topic..." data-cc="'+c.id+'" style="flex:1;font-size:11px;padding:5px 8px;border-radius:7px;border:.5px solid var(--border);background:var(--s1);color:var(--text);" value="'+esc(c.checkin||'')+'">'+
-      '</div>';
-    row.querySelector('[data-ci]').addEventListener('click',function(){toggleCheckIn(c.id);});
-    row.querySelector('[data-cldel]').addEventListener('click',function(){delClient(c.id);});
-    row.querySelector('[data-cf]').addEventListener('change',function(){c.focus=this.value.trim();save();renderClients();});
-    row.querySelector('[data-cc]').addEventListener('change',function(){c.checkin=this.value.trim();save();renderClients();});
-    el.appendChild(row);
-  });
-}
-
-/* CONTENT — scripts */
-let editingScript=null;
-function addScript(){
-  const hook=document.getElementById('sc-hook').value.trim();
-  if(!hook){showToast('Write a hook first',true);return;}
-  const prob=document.getElementById('sc-prob').value.trim();
-  const tease=document.getElementById('sc-tease').value.trim();
-  const cta=document.getElementById('sc-cta').value.trim();
-  if(editingScript){
-    const s=(S.scripts||[]).find(x=>x.id===editingScript);
-    if(s){s.hook=hook;s.prob=prob;s.tease=tease;s.cta=cta;}
-    editingScript=null;document.getElementById('script-add-btn').textContent='Save script';
-    showToast('Script updated',false);
-  } else {
-    if(!S.scripts)S.scripts=[];
-    S.scripts.unshift({id:'s'+Date.now(),hook:hook,prob:prob,tease:tease,cta:cta,formats:{th:false,car:false,sf:false}});
-    showToast('Script saved',false);
-  }
-  ['sc-hook','sc-prob','sc-tease','sc-cta'].forEach(id=>document.getElementById(id).value='');
-  save();renderScripts();
-}
-function editScript(id){
-  const s=(S.scripts||[]).find(x=>x.id===id);if(!s)return;
-  document.getElementById('sc-hook').value=s.hook;
-  document.getElementById('sc-prob').value=s.prob||'';
-  document.getElementById('sc-tease').value=s.tease||'';
-  document.getElementById('sc-cta').value=s.cta||'';
-  editingScript=id;
-  document.getElementById('script-add-btn').textContent='Update script';
-  document.querySelector('.scroll-body').scrollTop=0;
-  showToast('Editing — change & update',false);
-}
-function toggleFormat(id,fmt){
-  const s=(S.scripts||[]).find(x=>x.id===id);if(!s)return;
-  s.formats[fmt]=!s.formats[fmt];save();renderScripts();
-}
-function delScript(id){S.scripts=(S.scripts||[]).filter(x=>x.id!==id);save();renderScripts();}
-function renderScripts(){
-  const el=document.getElementById('scripts-list');if(!el)return;el.innerHTML='';
-  const list=S.scripts||[];
-  if(list.length===0){el.innerHTML='<div style="font-size:13px;color:var(--muted);padding:4px 0 8px">No scripts yet. Bank your first hook above.</div>';return;}
-  const FM=[['th','Talking head'],['car','Carousel'],['sf','Short-form']];
-  list.forEach(s=>{
-    const meta=[s.prob,s.tease,s.cta].filter(Boolean).join('  ·  ');
-    const card=document.createElement('div');card.className='sc-card';
-    let chips='';FM.forEach(f=>{chips+='<span class="fmt-chip'+(s.formats[f[0]]?' on':'')+'" data-fmt="'+f[0]+'">'+(s.formats[f[0]]?'<i class="ti ti-check"></i>':'')+f[1]+'</span>';});
-    const done=Object.values(s.formats).filter(Boolean).length;
-    card.innerHTML='<div class="sc-hook">'+esc(s.hook)+'</div>'+(meta?'<div class="sc-meta">'+esc(meta)+'</div>':'')+'<div class="fmt-row">'+chips+'<button class="sc-del">'+(done===3?'✓ done · ':'')+'delete</button></div>';
-    card.querySelectorAll('.fmt-chip').forEach(ch=>ch.addEventListener('click',function(){toggleFormat(s.id,ch.getAttribute('data-fmt'));}));
-    card.querySelector('.sc-del').addEventListener('click',function(){delScript(s.id);});
-    card.querySelector('.sc-hook').addEventListener('click',function(){editScript(s.id);});
-    el.appendChild(card);
-  });
-}
-
-/* CONTENT — leads */
-const LEAD_STAGES=['New','DM\u2019d','Call booked','Signed'];
-function seedLeads(){
-  if(S.leadsSeeded)return;if(!S.leads)S.leads=[];
-  S.leads.push({id:'ld1',name:'Gym-program enquiry',src:'IG DM',stage:0});
-  S.leads.push({id:'ld2',name:'CNC machinist',src:'Chicago · IG DM',stage:0});
-  S.leadsSeeded=true;save();
-}
-function onSrcChange(){
-  const sel=document.getElementById('lead-src');
-  document.getElementById('lead-src-other').style.display=(sel.value==='Other')?'block':'none';
-}
-let editingLead=null;
-function addLead(){
-  const name=document.getElementById('lead-name').value.trim();
-  if(!name){showToast('Add a name',true);return;}
-  let src=document.getElementById('lead-src').value;
-  if(src==='Other')src=document.getElementById('lead-src-other').value.trim()||'Other';
-  if(editingLead){
-    const l=(S.leads||[]).find(x=>x.id===editingLead);
-    if(l){l.name=name;l.src=src;}
-    editingLead=null;document.getElementById('lead-add-btn').textContent='Add lead';
-    showToast('Lead updated',false);
-  } else {
-    if(!S.leads)S.leads=[];
-    S.leads.push({id:'l'+Date.now(),name:name,src:src,stage:0});
-    showToast('Lead added',false);
-  }
-  document.getElementById('lead-name').value='';
-  document.getElementById('lead-src-other').value='';
-  document.getElementById('lead-src').value='Instagram';
-  onSrcChange();
-  save();renderLeads();
-}
-function editLead(id){
-  const l=(S.leads||[]).find(x=>x.id===id);if(!l)return;
-  document.getElementById('lead-name').value=l.name;
-  const sel=document.getElementById('lead-src');
-  const opts=['Instagram','Gym','Word of mouth'];
-  if(opts.includes(l.src)){sel.value=l.src;document.getElementById('lead-src-other').style.display='none';}
-  else{sel.value='Other';document.getElementById('lead-src-other').style.display='block';document.getElementById('lead-src-other').value=l.src;}
-  editingLead=id;
-  document.getElementById('lead-add-btn').textContent='Update lead';
-  showToast('Editing — change & update',false);
-}
-function cycleLead(id){
-  const l=(S.leads||[]).find(x=>x.id===id);if(!l)return;
-  l.stage=(l.stage+1)%4;
-  save();renderLeads();
-  if(l.stage===3)showToast('Signed! Log it in Goals →',false);
-}
-function delLead(id){S.leads=(S.leads||[]).filter(x=>x.id!==id);save();renderLeads();}
-function renderLeads(){
-  const el=document.getElementById('leads-list');if(!el)return;el.innerHTML='';
-  const list=S.leads||[];
-  if(list.length===0){el.innerHTML='<div style="font-size:13px;color:var(--muted);padding:4px 0 8px">No leads yet. Add the warm ones.</div>';}
-  list.forEach(l=>{
-    const row=document.createElement('div');row.className='lead-row';
-    row.innerHTML='<div class="lead-body"><div class="lead-name">'+esc(l.name)+'</div><div class="lead-src">'+esc(l.src)+'</div></div><span class="lead-stat ls-'+l.stage+'">'+LEAD_STAGES[l.stage]+'</span><button class="lead-del"><i class="ti ti-x"></i></button>';
-    row.querySelector('.lead-stat').addEventListener('click',function(){cycleLead(l.id);});
-    row.querySelector('.lead-del').addEventListener('click',function(){delLead(l.id);});
-    row.querySelector('.lead-body').addEventListener('click',function(){editLead(l.id);});
-    el.appendChild(row);
-  });
-  const signed=list.filter(l=>l.stage===3).length;
-  if(list.length){const s=document.createElement('div');s.style.cssText='font-size:11px;color:var(--muted);margin-top:4px';s.textContent=list.length+' in pipeline · '+signed+' signed';el.appendChild(s);}
-}
-
-/* SELF-SCORE */
-let curScore={content:3,outreach:3,training:3,recovery:3,mindset:3};
-function renderScoreRows(){
-  const el=document.getElementById('ss-rows');if(!el)return;el.innerHTML='';
-  SS_METRICS.forEach(m=>{
-    const row=document.createElement('div');row.className='ss-row';
-    let dots='';for(let i=1;i<=5;i++){dots+='<div class="ss-dot'+(curScore[m[0]]>=i?' on':'')+'" data-m="'+m[0]+'" data-v="'+i+'">'+i+'</div>';}
-    row.innerHTML='<span class="ss-label">'+m[1]+'</span><div class="ss-dots">'+dots+'</div>';
-    row.querySelectorAll('.ss-dot').forEach(d=>d.addEventListener('click',function(){curScore[d.getAttribute('data-m')]=parseInt(d.getAttribute('data-v'));renderScoreRows();}));
-    el.appendChild(row);
-  });
-  const last=(S.selfScores||[])[ (S.selfScores||[]).length-1 ];
-  const lbl=document.getElementById('ss-last');
-  if(last){const avg=((last.content+last.outreach+last.training+last.recovery+last.mindset)/5).toFixed(1);lbl.textContent='Last saved '+last.date+' · avg '+avg+'/5';}
-  else lbl.textContent='No score saved yet.';
-}
-function saveScore(){
-  if(!S.selfScores)S.selfScores=[];
-  S.selfScores.push(Object.assign({date:todayKey},curScore));
-  save();renderScoreRows();
-  const avg=((curScore.content+curScore.outreach+curScore.training+curScore.recovery+curScore.mindset)/5).toFixed(1);
-  showToast('Scored '+avg+'/5 — keep climbing',false);
-}
-
-/* BACKUP */
-function toggleBackup(){
-  const box=document.getElementById('backup-box');
-  if(box.style.display==='none'){box.style.display='block';box.value=JSON.stringify(S);}
-  else box.style.display='none';
-}
-function copyBackup(){
-  const code=JSON.stringify(S);
-  const box=document.getElementById('backup-box');box.style.display='block';box.value=code;
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code).then(()=>showToast('Backup copied',false)).catch(()=>{box.select();showToast('Select all & copy',false);});}
-  else{box.select();showToast('Select all & copy',false);}
-}
-function importData(){
-  const raw=document.getElementById('import-box').value.trim();
-  if(!raw){showToast('Paste a code first',true);return;}
-  try{
-    const data=JSON.parse(raw);
-    if(typeof data!=='object'||data===null)throw new Error('bad');
-    S=Object.assign(S,data);save();
-    showToast('Restored. Reloading…',false);
-    setTimeout(()=>location.reload(),900);
-  }catch(e){showToast('Invalid backup code',true);}
-}
-
-/* CALENDAR */
-let calMonth=new Date(now.getFullYear(),now.getMonth(),1);
-let calSelected=todayKey;
-function calShift(d){calMonth.setMonth(calMonth.getMonth()+d);renderCal();}
-function gcalUrl(e){
-  const start=new Date(e.date+'T'+(e.time||'09:00')+':00');
-  const end=new Date(start.getTime()+30*60000);
-  const fmt=dt=>dt.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
-  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(e.title)+'&dates='+fmt(start)+'/'+fmt(end)+'&details='+encodeURIComponent(e.notes||'');
-}
-function renderCal(){
-  document.getElementById('cal-dow').innerHTML=['S','M','T','W','T','F','S'].map(d=>'<span>'+d+'</span>').join('');
-  document.getElementById('cal-title').textContent=calMonth.toLocaleDateString('en-GB',{month:'long',year:'numeric'});
-  const grid=document.getElementById('cal-grid');grid.innerHTML='';
-  const y=calMonth.getFullYear(),m=calMonth.getMonth();
-  const startDow=new Date(y,m,1).getDay();
-  const daysInMonth=new Date(y,m+1,0).getDate();
-  const prevDays=new Date(y,m,0).getDate();
-  for(let i=startDow-1;i>=0;i--){const c=document.createElement('div');c.className='cal-cell dim';c.textContent=prevDays-i;grid.appendChild(c);}
-  for(let day=1;day<=daysInMonth;day++){
-    const d=new Date(y,m,day);const k=dateKey(d);
-    const c=document.createElement('div');
-    c.className='cal-cell'+(k===todayKey?' today':'')+(k===calSelected?' sel':'');
-    c.textContent=day;
-    if((S.events||[]).some(e=>e.date===k)){const dot=document.createElement('div');dot.className='ev-dot';c.appendChild(dot);}
-    c.addEventListener('click',function(){calSelected=k;document.getElementById('ev-date').value=k;renderCal();});
-    grid.appendChild(c);
-  }
-  const trail=(7-((startDow+daysInMonth)%7))%7;
-  for(let i=1;i<=trail;i++){const c=document.createElement('div');c.className='cal-cell dim';c.textContent=i;grid.appendChild(c);}
-  renderCalEvents();
-}
-function renderCalEvents(){
-  const d=new Date(calSelected+'T00:00:00');
-  document.getElementById('cal-day-lbl').textContent=d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
-  const el=document.getElementById('cal-events');el.innerHTML='';
-  const evs=(S.events||[]).filter(e=>e.date===calSelected).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
-  if(evs.length===0){el.innerHTML='<div style="font-size:13px;color:var(--muted);padding:6px 0">No events. Add one below.</div>';return;}
-  evs.forEach(e=>{
-    const row=document.createElement('div');row.className='ev-row';
-    row.innerHTML='<div class="ev-time">'+(e.time||'—')+'</div><div class="ev-body"><div class="ev-name">'+esc(e.title)+'</div>'+(e.notes?'<div class="ev-notes">'+esc(e.notes)+'</div>':'')+'<div class="ev-actions"><a class="ev-gbtn" href="'+gcalUrl(e)+'" target="_blank" rel="noopener"><i class="ti ti-brand-google"></i>Add to Google Cal</a><button class="ev-del">Delete</button></div></div>';
-    row.querySelector('.ev-del').addEventListener('click',function(){S.events=(S.events||[]).filter(x=>x.id!==e.id);save();renderCal();});
-    el.appendChild(row);
-  });
-}
-function addEvent(){
-  const title=document.getElementById('ev-title').value.trim();
-  const date=document.getElementById('ev-date').value;
-  const time=document.getElementById('ev-time').value;
-  const notes=document.getElementById('ev-notes').value.trim();
-  if(!title||!date){showToast('Add a title and date',true);return;}
-  if(!S.events)S.events=[];
-  const weekly=document.getElementById('ev-weekly').checked;
-  const count=weekly?12:1;
-  for(let i=0;i<count;i++){const d=new Date(date+'T00:00:00');d.setDate(d.getDate()+i*7);S.events.push({id:'e'+Date.now()+'_'+i,date:dateKey(d),time:time,title:title,notes:notes});}
-  document.getElementById('ev-title').value='';document.getElementById('ev-time').value='';document.getElementById('ev-notes').value='';document.getElementById('ev-weekly').checked=false;
-  calSelected=date;const dm=new Date(date+'T00:00:00');calMonth=new Date(dm.getFullYear(),dm.getMonth(),1);
-  save();renderCal();showToast('Event added',false);
-}
-function seedEvents(){
-  if(S.eventsSeeded)return;if(!S.events)S.events=[];
-  for(let i=0;i<12;i++){const d=new Date('2026-06-19T00:00:00');d.setDate(d.getDate()+i*7);S.events.push({id:'iz_'+i,date:dateKey(d),time:'05:00',title:'Check-in with Isabella (AmplifyOS)',notes:'Weekly content strategy check-in. Review: script template (Hook \u2192 Problem \u2192 Tease \u2192 CTA \u2192 Automation), repurposing workflow, hook improvements, BUILD CTA + ManyChat results.'});}
-  S.eventsSeeded=true;save();
-}
-
-/* WEEK / STATS grid */
-function renderWeekGrid(){
-  const grid=document.getElementById('week-grid');if(!grid)return;grid.innerHTML='';
-  const monday=new Date(now);monday.setDate(now.getDate()-((now.getDay()+6)%7));
-  for(let i=0;i<7;i++){
-    const d=new Date(monday);d.setDate(monday.getDate()+i);
-    const k=dateKey(d);
-    const isToday=k===todayKey;
-    const won=(S.wonDates||[]).includes(k);
-    const split=SPLIT[(d.getDay()+6)%7];
-    const cell=document.createElement('div');
-    cell.className='day-cell'+(isToday?' on':'')+(won?' won':'');
-    cell.innerHTML='<div class="dc-name">'+DAYS[d.getDay()]+'</div><div class="dc-split">'+split+'</div>'+(won?'<div class="dc-dot"></div>':'');
-    grid.appendChild(cell);
+    if (i < 8) {
+      var line = document.getElementById('ln' + i);
+      line.className = i < step ? 'sline done' : 'sline';
+    }
   }
 }
 
-/* TABS */
-function sw(id,btn){
-  document.querySelectorAll('.tc').forEach(t=>t.classList.remove('on'));
-  document.querySelectorAll('.nav-btn').forEach(t=>t.classList.remove('on'));
-  document.getElementById('tab-'+id).classList.add('on');
-  btn.classList.add('on');
-  document.querySelector('.scroll-body').scrollTop=0;
-  if(id==='stats'){renderRank();renderWeekGrid();renderScoreRows();}
-  if(id==='goals')renderGoals();
-  if(id==='content')renderScripts();
-  if(id==='leads')renderLeads();
-  if(id==='cal'){const di=document.getElementById('ev-date');if(!di.value)di.value=calSelected;renderCal();}
-}
-function getRank(xp){return[...RANKS].reverse().find(r=>xp>=r.xp)||RANKS[0];}
-function getNext(xp){return RANKS.find(r=>r.xp>xp)||null;}
-function getLv(xp){return Math.min(RANKS.filter(r=>xp>=r.xp).length,RANKS.length);}
-function renderRank(){
-  const xp=S.totalXp;const rank=getRank(xp);const next=getNext(xp);const lv=getLv(xp);
-  document.getElementById('lv-num').textContent=lv;
-  document.getElementById('lv-name').textContent=rank.name;
-  document.getElementById('lv-sub').textContent=rank.sub;
-  document.getElementById('xp-total').textContent=xp+' XP';
-  document.getElementById('xp-days').textContent=S.daysDone;
-  document.getElementById('xp-best').textContent=S.bestStreak;
-  document.getElementById('xp-focus').textContent=(S.focusSessions||0)+' · '+(S.focusMinutes||0)+'m';
-  document.getElementById('xp-tasks').textContent=S.tasksDoneTotal;
-  document.getElementById('xp-next').textContent=next?(next.xp-xp)+' XP':'Max rank';
-  let won30=0;const cutoff=new Date(now);cutoff.setDate(now.getDate()-29);const cutKey=dateKey(cutoff);
-  (S.wonDates||[]).forEach(d=>{if(d>=cutKey)won30++;});
-  const pc=Math.round((won30/30)*100);
-  document.getElementById('consist-val').textContent=pc+'%';
-  document.getElementById('consist-bar').style.width=pc+'%';
-  document.getElementById('consist-sub').textContent=won30+' of last 30 days won';
-  const rl=document.getElementById('rank-list');rl.innerHTML='';
-  RANKS.forEach((r,i)=>{
-    const unlocked=xp>=r.xp;
-    const d=document.createElement('div');d.className='rl-item';
-    d.style.cssText='background:'+(unlocked?'rgba(79,142,255,0.07)':'var(--s1)')+';border:.5px solid '+(unlocked?'rgba(79,142,255,0.18)':'rgba(255,255,255,0.04)');
-    d.innerHTML='<span style="font-family:\'Barlow Condensed\',sans-serif;font-size:12px;font-weight:500;color:'+(unlocked?'var(--blue)':'var(--muted)')+';min-width:18px">'+(i+1)+'</span><div style="flex:1"><div style="font-family:\'Syne\',sans-serif;font-size:14px;font-weight:'+(unlocked?600:400)+';color:'+(unlocked?'var(--text)':'var(--muted)')+'">'+r.name+'</div><div style="font-size:11px;color:var(--muted)">'+r.xp+' XP</div></div>'+(unlocked?'<i class="ti ti-check" style="color:var(--green);font-size:16px"></i>':'<i class="ti ti-lock" style="color:var(--muted2);font-size:15px"></i>');
-    rl.appendChild(d);
+// Option buttons
+document.querySelectorAll('.opt').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    var key = this.getAttribute('data-key');
+    var val = this.getAttribute('data-val');
+    var grid = this.closest('.opt-grid');
+    grid.querySelectorAll('.opt').forEach(function(b){ b.classList.remove('sel'); });
+    this.classList.add('sel');
+    D[key] = val;
   });
+});
+
+// Step 1 next
+addTap('n1', function() {
+  var name = document.getElementById('i-name').value.trim();
+  var age = document.getElementById('i-age').value.trim();
+  var weight = document.getElementById('i-weight').value.trim();
+  var ft = document.getElementById('i-ft').value;
+  var inc = document.getElementById('i-in').value;
+  if (!name || !age || !weight) {
+    document.getElementById('e1').style.display = 'block'; return;
+  }
+  document.getElementById('e1').style.display = 'none';
+  D.name = name;
+  D.age = parseInt(age);
+  D.weight = parseInt(weight);
+  var ftNum = ft !== '' ? parseInt(ft) : 5;
+  var inNum = inc !== '' ? parseInt(inc) : 10;
+  D.height = Math.round((ftNum * 12 + inNum) * 2.54);
+  show('s2'); updateProgress(2);
+});
+
+// Step 2
+addTap('n2', function() {
+  if (!D.job) { document.getElementById('e2').style.display = 'block'; return; }
+  document.getElementById('e2').style.display = 'none';
+  show('s3'); updateProgress(3);
+});
+addTap('b2', function() { show('s1'); updateProgress(1); });
+
+// Step 3
+addTap('n3', function() {
+  if (!D.activity) { document.getElementById('e3').style.display = 'block'; return; }
+  document.getElementById('e3').style.display = 'none';
+  show('s4'); updateProgress(4);
+});
+addTap('b3', function() { show('s2'); updateProgress(2); });
+
+// Step 4
+addTap('n4', function() {
+  if (!D.training) { document.getElementById('e4').style.display = 'block'; return; }
+  document.getElementById('e4').style.display = 'none';
+  show('s5'); updateProgress(5);
+});
+addTap('b4', function() { show('s3'); updateProgress(3); });
+
+// Step 5
+addTap('n5', function() {
+  if (!D.goal) { document.getElementById('e5').style.display = 'block'; return; }
+  document.getElementById('e5').style.display = 'none';
+  show('s6'); updateProgress(6);
+});
+addTap('b5', function() { show('s4'); updateProgress(4); });
+
+// Step 6
+addTap('n6', function() {
+  if (!D.diet) { document.getElementById('e6').style.display = 'block'; return; }
+  document.getElementById('e6').style.display = 'none';
+  show('s7'); updateProgress(7);
+});
+addTap('b6', function() { show('s5'); updateProgress(5); });
+
+// Step 7
+addTap('n7', function() {
+  if (!D.sleep) { document.getElementById('e7').style.display = 'block'; return; }
+  document.getElementById('e7').style.display = 'none';
+  show('s8'); updateProgress(8);
+});
+addTap('b7', function() { show('s6'); updateProgress(6); });
+
+// Step 8
+addTap('n8', function() {
+  if (!D.struggle) { document.getElementById('e8').style.display = 'block'; return; }
+  document.getElementById('e8').style.display = 'none';
+  calculate();
+});
+addTap('b8', function() { show('s7'); updateProgress(7); });
+
+// Gate unlock
+addTap('unlockBtn', function() {
+  calculate();
+});
+
+function saveToNotion(name, email) {
+  var goalMap = {cut:'Lose fat',bulk:'Build muscle',recomp:'Body recomp',maintain:'Maintain'};
+  var tradeMap = {plumber:'Plumber',sparky:'Sparky',builder:'Builder',roofer:'Roofer',labourer:'Labourer',machinist:'Machinist',plasterer:'Plasterer',other:'Other'};
+  var struggleMap = {protein:'Hitting protein',consistency:'Consistency',structure:'No structure',weekends:'Weekends',tracking:'Tracking food',time:'No time'};
+  var payload = {
+    name: name,
+    insta: email,
+    weight: D.weight + 'kg',
+    phone: D.phone || '',
+    goal: goalMap[D.goal] || D.goal,
+    trade: tradeMap[D.job] || D.job,
+    struggle: struggleMap[D.struggle] || D.struggle
+  };
+  fetch('https://gentle-sun-4751.slatertrained.workers.dev/', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(payload)
+  }).then(function(r){ return r.json(); })
+    .then(function(d){ console.log('Notion response:', d); })
+    .catch(function(e){ console.log('Notion error:', e); });
 }
 
-/* LOCK-IN TIMER */
-let liSelected=25;
-let liInterval=null;
-function fmtTime(ms){const s=Math.max(0,Math.ceil(ms/1000));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
-function setFocusDisplay(ms){document.getElementById('li-display').textContent=fmtTime(ms);}
-function renderFocusStat(){document.getElementById('li-stat').textContent=(S.focusTodayMin||0)+' min locked in today';}
-function focusRunningUI(running){
-  document.getElementById('li-start').style.display=running?'none':'block';
-  document.getElementById('li-stop').style.display=running?'block':'none';
-  document.getElementById('li-display').classList.toggle('running',running);
-  document.querySelectorAll('.li-chip').forEach(c=>c.style.opacity=running?'0.4':'1');
-  const ci=document.getElementById('li-custom');if(ci)ci.disabled=running;
-}
-function setCustomFocus(){
-  if(S.focusActive)return;
-  const v=parseInt(document.getElementById('li-custom').value);
-  if(!v||v<1||v>480){showToast('Enter 1–480 minutes',true);return;}
-  liSelected=v;
-  document.querySelectorAll('.li-chip').forEach(c=>c.classList.remove('on'));
-  setFocusDisplay(v*60000);
-  showToast(v+' min set',false);
-}
-function selectFocusPreset(min,btn){if(S.focusActive)return;liSelected=min;document.querySelectorAll('.li-chip').forEach(c=>c.classList.remove('on'));btn.classList.add('on');const ci=document.getElementById('li-custom');if(ci)ci.value='';setFocusDisplay(min*60000);}
-function playChime(){
-  try{
-    const ctx=new(window.AudioContext||window.webkitAudioContext)();
-    [0,0.18,0.36].forEach((t,i)=>{
-      const o=ctx.createOscillator();const g=ctx.createGain();
-      o.connect(g);g.connect(ctx.destination);
-      o.frequency.value=[660,784,880][i];o.type='sine';
-      g.gain.setValueAtTime(0,ctx.currentTime+t);
-      g.gain.linearRampToValueAtTime(0.4,ctx.currentTime+t+0.05);
-      g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+t+0.7);
-      o.start(ctx.currentTime+t);o.stop(ctx.currentTime+t+0.8);
-    });
-  }catch(e){}
-  if(navigator.vibrate)navigator.vibrate([200,100,200,100,400]);
-}
-function startFocus(){
-  if(S.focusActive)return;
-  S.focusActive={endTs:Date.now()+liSelected*60000,durMin:liSelected};
-  save();focusRunningUI(true);tickFocus();liInterval=setInterval(tickFocus,500);
-}
-function tickFocus(){
-  if(!S.focusActive)return;
-  const rem=S.focusActive.endTs-Date.now();
-  if(rem<=0){completeFocus();return;}
-  setFocusDisplay(rem);
-}
-function completeFocus(){
-  const dur=S.focusActive?S.focusActive.durMin:liSelected;
-  clearInterval(liInterval);liInterval=null;S.focusActive=null;
-  S.focusTodayMin=(S.focusTodayMin||0)+dur;
-  S.focusSessions=(S.focusSessions||0)+1;
-  S.focusMinutes=(S.focusMinutes||0)+dur;
-  S.todayXp+=dur;S.totalXp+=dur;
-  save();focusRunningUI(false);setFocusDisplay(liSelected*60000);renderFocusStat();updatePB();updateHeader();
-  playChime();
-  showToast('Locked in '+dur+' min 🔥 +'+dur+' XP',false);
-}
-function cancelFocus(){
-  clearInterval(liInterval);liInterval=null;S.focusActive=null;save();
-  focusRunningUI(false);setFocusDisplay(liSelected*60000);
-}
-function initFocus(){
-  renderFocusStat();
-  document.querySelectorAll('.li-chip').forEach(c=>c.addEventListener('click',function(){selectFocusPreset(parseInt(c.getAttribute('data-min')),c);}));
-  if(S.focusActive){
-    const rem=S.focusActive.endTs-Date.now();
-    if(rem<=0){completeFocus();}
-    else{liSelected=S.focusActive.durMin;document.querySelectorAll('.li-chip').forEach(c=>c.classList.toggle('on',parseInt(c.getAttribute('data-min'))===liSelected));focusRunningUI(true);setFocusDisplay(rem);liInterval=setInterval(tickFocus,500);}
-  } else {setFocusDisplay(liSelected*60000);}
-  document.addEventListener('visibilitychange',function(){if(!document.hidden&&S.focusActive)tickFocus();});
+// Reset
+addTap('resetBtn', function() {
+  D = {name:'',age:0,weight:0,height:0,job:'',activity:'',training:'',goal:'',diet:'',sleep:'',struggle:'',email:''};
+  document.querySelectorAll('.opt').forEach(function(b){ b.classList.remove('sel'); });
+  ['i-name','i-age','i-weight','g-name','g-email','g-phone'].forEach(function(id){ var el=document.getElementById(id); if(el) el.value=''; });
+  document.getElementById('i-ft').value='';
+  document.getElementById('i-in').value='';
+  show('s1'); updateProgress(1);
+});
+
+function calculate() {
+  var jobMult = {plumber:1.04,sparky:1.02,builder:1.05,roofer:1.07,labourer:1.08,machinist:1.00,plasterer:1.04,other:1.02};
+  var act = parseFloat(D.activity);
+  var jm = jobMult[D.job] || 1.02;
+  var bmr = 10*D.weight + 6.25*D.height - 5*D.age + 5;
+  var tdee = Math.round(bmr * act * jm);
+  var lbs = Math.round(D.weight * 2.205);
+  var protein = Math.round(lbs * 1.5);
+  var calories, carbs, fat;
+  if (D.goal === 'cut')      { calories = tdee - 400; fat = Math.round(D.weight * 0.9); }
+  else if (D.goal === 'bulk')  { calories = tdee + 300; fat = Math.round(D.weight * 1.0); }
+  else if (D.goal === 'recomp'){ calories = tdee - 150; fat = Math.round(D.weight * 0.9); }
+  else                         { calories = tdee;       fat = Math.round(D.weight * 1.0); }
+  carbs = Math.round((calories - protein*4 - fat*9) / 4);
+  if (carbs < 50) carbs = 50;
+  var water = act >= 1.75 ? 3.5 : 3.0;
+
+  document.getElementById('r-name').textContent = D.name + ' — ' + D.weight + 'kg, ' + D.age + ' yrs old';
+  document.getElementById('r-cal').textContent = calories.toLocaleString();
+  document.getElementById('r-protein').textContent = protein;
+  document.getElementById('r-carbs').textContent = carbs;
+  document.getElementById('r-fat').textContent = fat;
+  document.getElementById('r-water').textContent = water;
+  document.getElementById('r-tdays').textContent = D.training;
+  document.getElementById('r-lbs').textContent = lbs;
+
+  var priorities = {
+    protein: 'Hit ' + protein + 'g of protein first — every single day. Before you worry about anything else. If you can do that consistently for 2 weeks you\'ll already be ahead of 90% of lads.',
+    consistency: 'Don\'t try to be perfect. Just show up. Your only job for the first 2 weeks is to hit your calories 5 out of 7 days. Consistency beats intensity every time.',
+    structure: 'Start with your protein target and one meal you\'ll eat every day without thinking. Build from there. One habit at a time — trying to change everything at once is why it never sticks.',
+    weekends: 'Don\'t aim to be perfect on weekends. Aim to not undo the week. Keep protein high, enjoy yourself, and get back on it Monday. Two bad days can\'t ruin five good ones.',
+    tracking: 'Download MyFitnessPal. For the first week, just log what you eat — don\'t change anything. Know your numbers first, then start adjusting.',
+    time: 'Batch cook on Sunday. 2 hours of cooking = 5 days of not thinking about food. Chicken thighs, rice, eggs — simple and fast.'
+  };
+  document.getElementById('r-priority').textContent = priorities[D.struggle];
+
+  var foods = [
+    {n:'6 eggs (fried or scrambled)', p:36},
+    {n:'200g chicken breast', p:46},
+    {n:'2 tins of tuna', p:50},
+    {n:'200g Greek yoghurt', p:20},
+    {n:'Protein shake (1 scoop)', p:25},
+    {n:'150g beef mince (5% fat)', p:35},
+    {n:'250ml full fat milk', p:8}
+  ];
+  var html = '', run = 0;
+  foods.forEach(function(f) {
+    if (run < protein + 10) { run += f.p; html += '<div class="food-row"><span class="food-name">' + f.n + '</span><span class="food-p">' + f.p + 'g</span></div>'; }
+  });
+  html += '<div class="food-row" style="border-top:1px solid #EAE7DF;margin-top:4px;"><span class="food-name" style="color:#1A1A1A;font-weight:600;">Total</span><span class="food-p">' + Math.min(run,protein) + 'g+</span></div>';
+  document.getElementById('r-foods').innerHTML = html;
+
+  var sleepNotes = {
+    poor: 'You\'re getting under 6 hours — this is limiting your results more than your diet is. Poor sleep raises cortisol, tanks testosterone, and makes you hungrier. One extra hour will make a noticeable difference.',
+    average: '6–7 hours is getting by but not optimal. Your body does most of its muscle repair while you sleep. Try to hit 7 hours consistently.',
+    good: '7–8 hours is solid. Your recovery is on point — the training will do its job.',
+    great: '8+ hours. You\'re recovering well and this gives you a real edge. Keep it up.'
+  };
+  document.getElementById('r-sleep').textContent = sleepNotes[D.sleep];
+
+  show('sresults');
 }
 
-buildTasks();
-renderBonus();
-renderGoals();
-renderCustomGoals();
-applyHiddenGoals();
-renderClients();
-updateHeader();
-seedEvents();
-seedLeads();
-document.getElementById('ev-date').value=todayKey;
-initFocus();
-if(rolloverMsg){setTimeout(()=>showToast(rolloverMsg.text,rolloverMsg.type==='broke'),600);}
+updateProgress(1);
 </script>
 </body>
 </html>
