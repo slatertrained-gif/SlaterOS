@@ -17,6 +17,11 @@
 html{font-size:16px;}
 body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-weight:400;min-height:100vh;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;}
 input,select{background:#FFFFFF !important;color:#1A1A1A !important;-webkit-text-fill-color:#1A1A1A !important;}
+.unit-toggle-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;}
+.unit-toggle-row label{margin-bottom:0;}
+.unit-toggle{display:flex;background:#EAE7DF;border-radius:8px;padding:3px;gap:3px;}
+.utog-btn{border:none;background:transparent;border-radius:6px;padding:5px 14px;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;color:#AAA;cursor:pointer;transition:all .15s;-webkit-tap-highlight-color:transparent;}
+.utog-btn.active{background:#FFFFFF;color:#1A1A1A;box-shadow:0 1px 4px rgba(0,0,0,0.08);}
 h1,h2,h3,.screen-title,.hero h1,.cal-num,.m-num,.s-num,.gate-title,.res-name,.p-text,.food-name,.sleep-text,.adj{color:#1A1A1A !important;}
 
 /* HERO */
@@ -182,15 +187,33 @@ select option{background:#FFFFFF;color:#1A1A1A;}
   <div class="screen show" id="s1">
     <div class="step-hd"><div class="screen-title">Your stats</div><div class="screen-sub">Be accurate — your targets are built from this.</div></div>
     <div class="field"><label>First name</label><input type="text" id="i-name" placeholder="e.g. Jake"></div>
-    <div class="two-inp">
-      <div class="field"><label>Age</label><input type="number" id="i-age" placeholder="e.g. 24" min="16" max="60"></div>
-      <div class="field"><label>Weight (kg)</label><input type="number" id="i-weight" placeholder="e.g. 85" min="40" max="300"></div>
-    </div>
+    <div class="field"><label>Age</label><input type="number" id="i-age" placeholder="e.g. 24" min="16" max="60"></div>
+
     <div class="field">
-      <label>Height</label>
-      <div class="two-inp">
+      <div class="unit-toggle-row">
+        <label>Weight</label>
+        <div class="unit-toggle" id="weight-toggle">
+          <button class="utog-btn active" id="wt-kg" onclick="setWeightUnit('kg')">kg</button>
+          <button class="utog-btn" id="wt-lbs" onclick="setWeightUnit('lbs')">lbs</button>
+        </div>
+      </div>
+      <input type="number" id="i-weight" placeholder="e.g. 85" min="40" max="700">
+    </div>
+
+    <div class="field">
+      <div class="unit-toggle-row">
+        <label>Height</label>
+        <div class="unit-toggle" id="height-toggle">
+          <button class="utog-btn active" id="ht-ft" onclick="setHeightUnit('ft')">ft / in</button>
+          <button class="utog-btn" id="ht-cm" onclick="setHeightUnit('cm')">cm</button>
+        </div>
+      </div>
+      <div id="height-ft-wrap" class="two-inp">
         <select id="i-ft"><option value="">Feet</option><option value="4">4 ft</option><option value="5">5 ft</option><option value="6">6 ft</option><option value="7">7 ft</option></select>
         <select id="i-in"><option value="">Inches</option><option value="0">0 in</option><option value="1">1 in</option><option value="2">2 in</option><option value="3">3 in</option><option value="4">4 in</option><option value="5">5 in</option><option value="6">6 in</option><option value="7">7 in</option><option value="8">8 in</option><option value="9">9 in</option><option value="10">10 in</option><option value="11">11 in</option></select>
+      </div>
+      <div id="height-cm-wrap" style="display:none;">
+        <input type="number" id="i-cm" placeholder="e.g. 178" min="140" max="220">
       </div>
     </div>
     <div class="err" id="e1">Fill in all fields to continue.</div>
@@ -369,6 +392,27 @@ select option{background:#FFFFFF;color:#1A1A1A;}
 </div>
 
 <script>
+// Unit toggle
+window.weightUnit = 'kg';
+window.heightUnit = 'ft';
+
+function setWeightUnit(unit) {
+  window.weightUnit = unit;
+  document.getElementById('wt-kg').className = unit === 'kg' ? 'utog-btn active' : 'utog-btn';
+  document.getElementById('wt-lbs').className = unit === 'lbs' ? 'utog-btn active' : 'utog-btn';
+  var input = document.getElementById('i-weight');
+  input.placeholder = unit === 'kg' ? 'e.g. 85' : 'e.g. 185';
+  input.value = '';
+}
+
+function setHeightUnit(unit) {
+  window.heightUnit = unit;
+  document.getElementById('ht-ft').className = unit === 'ft' ? 'utog-btn active' : 'utog-btn';
+  document.getElementById('ht-cm').className = unit === 'cm' ? 'utog-btn active' : 'utog-btn';
+  document.getElementById('height-ft-wrap').style.display = unit === 'ft' ? 'grid' : 'none';
+  document.getElementById('height-cm-wrap').style.display = unit === 'cm' ? 'block' : 'none';
+}
+
 // Mobile tap fix - prevent 300ms delay
 function addTap(id, fn) {
   var el = document.getElementById(id);
@@ -420,18 +464,26 @@ addTap('n1', function() {
   var name = document.getElementById('i-name').value.trim();
   var age = document.getElementById('i-age').value.trim();
   var weight = document.getElementById('i-weight').value.trim();
-  var ft = document.getElementById('i-ft').value;
-  var inc = document.getElementById('i-in').value;
   if (!name || !age || !weight) {
     document.getElementById('e1').style.display = 'block'; return;
   }
   document.getElementById('e1').style.display = 'none';
   D.name = name;
   D.age = parseInt(age);
-  D.weight = parseInt(weight);
-  var ftNum = ft !== '' ? parseInt(ft) : 5;
-  var inNum = inc !== '' ? parseInt(inc) : 10;
-  D.height = Math.round((ftNum * 12 + inNum) * 2.54);
+  // Convert weight to kg
+  var rawWeight = parseFloat(weight);
+  D.weight = (window.weightUnit === 'lbs') ? Math.round(rawWeight * 0.453592) : Math.round(rawWeight);
+  // Convert height to cm
+  if (window.heightUnit === 'cm') {
+    var cm = parseInt(document.getElementById('i-cm').value) || 178;
+    D.height = cm;
+  } else {
+    var ft = document.getElementById('i-ft').value;
+    var inc = document.getElementById('i-in').value;
+    var ftNum = ft !== '' ? parseInt(ft) : 5;
+    var inNum = inc !== '' ? parseInt(inc) : 10;
+    D.height = Math.round((ftNum * 12 + inNum) * 2.54);
+  }
   show('s2'); updateProgress(2);
 });
 
