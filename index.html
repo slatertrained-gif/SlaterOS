@@ -165,13 +165,15 @@ select option{background:#FFFFFF;color:#1A1A1A;}
   <div class="sline" id="ln3"></div>
   <div class="sdot-w"><div class="sdot" id="sd4">4</div><div class="slbl" id="sl4">Training</div></div>
   <div class="sline" id="ln4"></div>
-  <div class="sdot-w"><div class="sdot" id="sd5">5</div><div class="slbl" id="sl5">Goal</div></div>
+  <div class="sdot-w"><div class="sdot" id="sd5">5</div><div class="slbl" id="sl5">Steps</div></div>
   <div class="sline" id="ln5"></div>
-  <div class="sdot-w"><div class="sdot" id="sd6">6</div><div class="slbl" id="sl6">Diet</div></div>
+  <div class="sdot-w"><div class="sdot" id="sd6">6</div><div class="slbl" id="sl6">Goal</div></div>
   <div class="sline" id="ln6"></div>
-  <div class="sdot-w"><div class="sdot" id="sd7">7</div><div class="slbl" id="sl7">Sleep</div></div>
+  <div class="sdot-w"><div class="sdot" id="sd7">7</div><div class="slbl" id="sl7">Diet</div></div>
   <div class="sline" id="ln7"></div>
-  <div class="sdot-w"><div class="sdot" id="sd8">8</div><div class="slbl" id="sl8">Struggle</div></div>
+  <div class="sdot-w"><div class="sdot" id="sd8">8</div><div class="slbl" id="sl8">Sleep</div></div>
+  <div class="sline" id="ln8"></div>
+  <div class="sdot-w"><div class="sdot" id="sd9">9</div><div class="slbl" id="sl9">Struggle</div></div>
 </div>
 
 <div class="container">
@@ -241,8 +243,22 @@ select option{background:#FFFFFF;color:#1A1A1A;}
     <div class="nav"><button class="btn-back" id="b4">← Back</button><button class="btn-next" id="n4">Next →</button></div>
   </div>
 
-  <!-- S5 -->
+  <!-- S5 - Daily Steps -->
   <div class="screen" id="s5">
+    <div class="step-hd"><div class="screen-title">Daily steps</div><div class="screen-sub">How many steps do you average per day? This affects your total calorie burn.</div></div>
+    <div class="opt-grid two" id="g-steps">
+      <button class="opt" data-key="steps" data-val="1.0"><span class="opt-label">Under 5,000</span><span class="opt-sub">Mostly sitting or driving</span></button>
+      <button class="opt" data-key="steps" data-val="1.05"><span class="opt-label">5,000–8,000</span><span class="opt-sub">Light movement through the day</span></button>
+      <button class="opt" data-key="steps" data-val="1.1"><span class="opt-label">8,000–12,000</span><span class="opt-sub">Active — typical tradie on site</span></button>
+      <button class="opt" data-key="steps" data-val="1.15"><span class="opt-label">12,000–16,000</span><span class="opt-sub">Very active on site all day</span></button>
+      <button class="opt" data-key="steps" data-val="1.2"><span class="opt-label">16,000+</span><span class="opt-sub">Constantly moving — heavy site days</span></button>
+    </div>
+    <div class="err" id="e5">Select your average steps to continue.</div>
+    <div class="nav"><button class="btn-back" id="b5">← Back</button><button class="btn-next" id="n5">Next →</button></div>
+  </div>
+
+  <!-- S6 -->
+  <div class="screen" id="s6">
     <div class="step-hd"><div class="screen-title">The goal</div><div class="screen-sub">Be specific. Vague goals get vague results.</div></div>
     <div class="opt-grid" id="g-goal">
       <button class="opt" data-key="goal" data-val="cut"><span class="opt-label">Lose fat, keep muscle</span><span class="opt-sub">Drop the gut, hold on to size — abs, definition, look good on holiday</span></button>
@@ -250,12 +266,12 @@ select option{background:#FFFFFF;color:#1A1A1A;}
       <button class="opt" data-key="goal" data-val="bulk"><span class="opt-label">Build muscle</span><span class="opt-sub">Add size and strength — willing to eat more</span></button>
       <button class="opt" data-key="goal" data-val="maintain"><span class="opt-label">Maintain and improve performance</span><span class="opt-sub">Happy with weight, want to get fitter and stronger</span></button>
     </div>
-    <div class="err" id="e5">Select your goal to continue.</div>
-    <div class="nav"><button class="btn-back" id="b5">← Back</button><button class="btn-next" id="n5">Next →</button></div>
+    <div class="err" id="e6">Select your goal to continue.</div>
+    <div class="nav"><button class="btn-back" id="b6">← Back</button><button class="btn-next" id="n6">Next →</button></div>
   </div>
 
   <!-- S6 -->
-  <div class="screen" id="s6">
+  <div class="screen" id="s7">
     <div class="step-hd"><div class="screen-title">Current diet</div><div class="screen-sub">No judgement — just need to know where you're starting from.</div></div>
     <div class="opt-grid" id="g-diet">
       <button class="opt" data-key="diet" data-val="poor"><span class="opt-label">Pretty bad</span><span class="opt-sub">Takeaways most days, Monsters and Lucozade, barely any protein</span></button>
@@ -263,12 +279,12 @@ select option{background:#FFFFFF;color:#1A1A1A;}
       <button class="opt" data-key="diet" data-val="decent"><span class="opt-label">Fairly decent</span><span class="opt-sub">Cooking most meals, not perfect but trying</span></button>
       <button class="opt" data-key="diet" data-val="good"><span class="opt-label">Pretty dialled in</span><span class="opt-sub">Already tracking or eating well — need more precision</span></button>
     </div>
-    <div class="err" id="e6">Select your current diet to continue.</div>
-    <div class="nav"><button class="btn-back" id="b6">← Back</button><button class="btn-next" id="n6">Next →</button></div>
+    <div class="err" id="e7">Select your current diet to continue.</div>
+    <div class="nav"><button class="btn-back" id="b7">← Back</button><button class="btn-next" id="n7">Next →</button></div>
   </div>
 
   <!-- S7 -->
-  <div class="screen" id="s7">
+  <div class="screen" id="s8">
     <div class="step-hd"><div class="screen-title">Sleep</div><div class="screen-sub">Sleep affects your results more than most people realise.</div></div>
     <div class="opt-grid" id="g-sleep">
       <button class="opt" data-key="sleep" data-val="poor"><span class="opt-label">Under 6 hours</span><span class="opt-sub">Early starts, late nights — not enough</span></button>
@@ -276,12 +292,12 @@ select option{background:#FFFFFF;color:#1A1A1A;}
       <button class="opt" data-key="sleep" data-val="good"><span class="opt-label">7–8 hours</span><span class="opt-sub">Solid — body can recover properly</span></button>
       <button class="opt" data-key="sleep" data-val="great"><span class="opt-label">8+ hours</span><span class="opt-sub">Optimal — recovering well</span></button>
     </div>
-    <div class="err" id="e7">Select your sleep to continue.</div>
-    <div class="nav"><button class="btn-back" id="b7">← Back</button><button class="btn-next" id="n7">Next →</button></div>
+    <div class="err" id="e8">Select your sleep to continue.</div>
+    <div class="nav"><button class="btn-back" id="b8">← Back</button><button class="btn-next" id="n8">Next →</button></div>
   </div>
 
   <!-- S8 -->
-  <div class="screen" id="s8">
+  <div class="screen" id="s9">
     <div class="step-hd"><div class="screen-title">Biggest struggle</div><div class="screen-sub">This shapes the advice at the end.</div></div>
     <div class="opt-grid" id="g-struggle">
       <button class="opt" data-key="struggle" data-val="protein"><span class="opt-label">Hitting my protein</span><span class="opt-sub">Never know what to eat to get enough in</span></button>
@@ -291,8 +307,8 @@ select option{background:#FFFFFF;color:#1A1A1A;}
       <button class="opt" data-key="struggle" data-val="tracking"><span class="opt-label">Tracking food</span><span class="opt-sub">Don't know how to track or can't be bothered</span></button>
       <button class="opt" data-key="struggle" data-val="time"><span class="opt-label">No time</span><span class="opt-sub">Long days on site — hard to fit everything in</span></button>
     </div>
-    <div class="err" id="e8">Select your biggest struggle to continue.</div>
-    <div class="nav"><button class="btn-back" id="b8">← Back</button><button class="btn-next" id="n8">Get my results →</button></div>
+    <div class="err" id="e9">Select your biggest struggle to continue.</div>
+    <div class="nav"><button class="btn-back" id="b9">← Back</button><button class="btn-next" id="n9">Get my results →</button></div>
   </div>
 
   <!-- GATE -->
@@ -375,22 +391,14 @@ function show(id) {
 }
 
 function updateProgress(step) {
-  for (var i = 1; i <= 8; i++) {
+  for (var i = 1; i <= 9; i++) {
     var dot = document.getElementById('sd' + i);
     var lbl = document.getElementById('sl' + i);
-    if (i < step) {
-      dot.className = 'sdot done';
-      lbl.className = 'slbl done';
-    } else if (i === step) {
-      dot.className = 'sdot active';
-      lbl.className = 'slbl active';
-    } else {
-      dot.className = 'sdot';
-      lbl.className = 'slbl';
-    }
-    if (i < 8) {
+    if (dot) dot.className = i < step ? 'sdot done' : i === step ? 'sdot active' : 'sdot';
+    if (lbl) lbl.className = i < step ? 'slbl done' : i === step ? 'slbl active' : 'slbl';
+    if (i < 9) {
       var line = document.getElementById('ln' + i);
-      line.className = i < step ? 'sline done' : 'sline';
+      if (line) line.className = i < step ? 'sline done' : 'sline';
     }
   }
 }
@@ -453,35 +461,42 @@ addTap('b4', function() { show('s3'); updateProgress(3); });
 
 // Step 5
 addTap('n5', function() {
-  if (!D.goal) { document.getElementById('e5').style.display = 'block'; return; }
+  if (!D.steps) { document.getElementById('e5').style.display = 'block'; return; }
   document.getElementById('e5').style.display = 'none';
   show('s6'); updateProgress(6);
 });
 addTap('b5', function() { show('s4'); updateProgress(4); });
 
-// Step 6
 addTap('n6', function() {
-  if (!D.diet) { document.getElementById('e6').style.display = 'block'; return; }
+  if (!D.goal) { document.getElementById('e6').style.display = 'block'; return; }
   document.getElementById('e6').style.display = 'none';
   show('s7'); updateProgress(7);
 });
 addTap('b6', function() { show('s5'); updateProgress(5); });
 
-// Step 7
+// Step 6
 addTap('n7', function() {
-  if (!D.sleep) { document.getElementById('e7').style.display = 'block'; return; }
+  if (!D.diet) { document.getElementById('e7').style.display = 'block'; return; }
   document.getElementById('e7').style.display = 'none';
   show('s8'); updateProgress(8);
 });
 addTap('b7', function() { show('s6'); updateProgress(6); });
 
-// Step 8
+// Step 7
 addTap('n8', function() {
-  if (!D.struggle) { document.getElementById('e8').style.display = 'block'; return; }
+  if (!D.sleep) { document.getElementById('e8').style.display = 'block'; return; }
   document.getElementById('e8').style.display = 'none';
-  calculate();
+  show('s9'); updateProgress(9);
 });
 addTap('b8', function() { show('s7'); updateProgress(7); });
+
+// Step 8
+addTap('n9', function() {
+  if (!D.struggle) { document.getElementById('e9').style.display = 'block'; return; }
+  document.getElementById('e9').style.display = 'none';
+  calculate();
+});
+addTap('b9', function() { show('s8'); updateProgress(8); });
 
 // Gate unlock
 addTap('unlockBtn', function() {
@@ -524,13 +539,14 @@ function calculate() {
   var jobMult = {plumber:1.04,sparky:1.02,builder:1.05,roofer:1.07,labourer:1.08,machinist:1.00,plasterer:1.04,other:1.02};
   var act = parseFloat(D.activity);
   var jm = jobMult[D.job] || 1.02;
+  var stepsM = parseFloat(D.steps) || 1.05;
   var bmr = 10*D.weight + 6.25*D.height - 5*D.age + 5;
-  var tdee = Math.round(bmr * act * jm);
+  var tdee = Math.round(bmr * act * jm * stepsM);
   var lbs = Math.round(D.weight * 2.205);
-  var protein = Math.round(lbs * 1.5);
+  var protein = Math.round(lbs * 1.2);
   var calories, carbs, fat;
   if (D.goal === 'cut')      { calories = tdee - 400; fat = Math.round(D.weight * 0.9); }
-  else if (D.goal === 'bulk')  { calories = tdee + 300; fat = Math.round(D.weight * 1.0); }
+  else if (D.goal === 'bulk')  { calories = tdee + 400; fat = Math.round(D.weight * 1.0); }
   else if (D.goal === 'recomp'){ calories = tdee - 150; fat = Math.round(D.weight * 0.9); }
   else                         { calories = tdee;       fat = Math.round(D.weight * 1.0); }
   carbs = Math.round((calories - protein*4 - fat*9) / 4);
